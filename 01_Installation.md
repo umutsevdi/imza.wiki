@@ -1,0 +1,68 @@
+# Installation and first launch
+
+## Getting a binary
+
+The recommended way to install Imza is a pre-built binary from the
+[releases page](https://github.com/umutsevdi/imza/releases/latest). Artifacts
+are named `imza-<version>-<os>-<arch>.<ext>` and ship as native packages
+(`.deb`, `.rpm`, `.dmg`, `.msi`, …).
+
+- **Debian/Ubuntu**: `sudo apt install ./imza-<version>-linux-x64.deb`
+- **Fedora/RHEL**: `sudo dnf install ./imza-<version>-linux-x64.rpm`
+- **macOS**: downloaded packages are unsigned; right-click → **Open** on
+  first launch to bypass Gatekeeper.
+- **Windows**: run the installer.
+
+## Building from source
+
+Requires a C++23 compiler, CMake, Python 3, and libcurl.
+
+```sh
+git clone https://github.com/umutsevdi/imza
+cd imza
+git submodule update --init --recursive
+cmake -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --target package
+sudo apt install build/*.deb     # Debian/Ubuntu
+```
+
+Prefer to skip the installer? The plain binary is at
+`./build/release/imza` after the build step.
+
+## First launch
+
+Run `imza` inside a project directory:
+
+```sh
+cd ~/Source/my-project
+imza
+# or simply
+imza ~/Source/my-project
+```
+
+On first launch there is no provider configured, so the **Connections**
+modal opens automatically:
+
+![First launch: connections modal](images/first-launch.png)
+
+Add a provider and pick a model (see
+[Connecting a model](02_Connecting-a-Model.md)); after that you land in the
+chat with a fresh session in **Plan** mode. Sessions are saved
+automatically when you exit.
+
+## Updates
+
+Installed builds check for a newer compatible release in the background at
+most once a day. When one is found, a notice appears in the side panel and
+at startup — checks never install anything on their own. To download and
+install the update:
+
+```sh
+imza --update
+```
+
+This detects your OS and package manager, downloads the matching native
+installer, and launches it.
+
+`imza --version` prints the version; `imza --help` lists every
+command-line option (`imza --help` also lists them).

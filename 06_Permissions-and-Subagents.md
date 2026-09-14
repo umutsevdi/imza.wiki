@@ -1,0 +1,111 @@
+# Permissions and Subagents
+
+## The Permission Model
+
+Imza asks before doing anything potentially destructive, and remembers
+approvals for the session. It is an approval and policy layer, **not** an
+operating-system sandbox: it does not prove arbitrary shell behavior safe
+or isolate processes from the rest of your machine. Treat approvals the
+way you would treat running a command yourself.
+
+Three separate decisions:
+
+1. **Runtime flags** decide whether a tool exists at all this run
+   (`--web false`, `--shell false`, attended vs. headless).
+2. **Session mode** applies Plan/Build restrictions.
+3. **Permission policy** accepts, asks about, or rejects the specific
+   request.
+
+A grant cannot re-enable a disabled tool or override a mode restriction.
+Malformed requests fail closed, and every request is re-checked
+immediately before execution.
+
+### Filesystem Rules
+
+- The **trusted roots** are the enclosing Git repository root (or the
+  working directory when there is no repository) and Imza's private
+  temporary directory.
+- **Reading** inside trusted roots is automatic. **Editing and writing**
+  there are automatic in `Build` mode only.
+- Access **outside** the trusted roots asks, unless a directory grant
+  already covers the target. Approving one grants **that directory and
+  all descendants** for the session.
+- **Listing and searching** are read-only discovery and allowed for any
+  valid target.
+- Approving a single-file request installs a grant for its **parent
+  directory**, so siblings stop asking too.
+- Paths are normalized and symlinks resolved before checks, so lexical
+  bypasses (`link/../../../etc/passwd`) do not sneak through.
+
+### Shell Rules
+
+- Each platform ships a catalog of common **inspection commands** that run
+  without approval, plus read-only command/subcommand pairs (`git status`,
+  `npm ls`, `docker ps`, …) with their exact allowed flags.
+- Anything not covered (a mutating flag like `git branch -D`, an operand
+  like `git remote add`, output redirection, or unrecognized syntax)
+  asks.
+- Approving a command typically grants that **command/subcommand pair**.
+  Later approval of the same program with a different subcommand proposes
+  a **whole-program grant**, which covers every subcommand and replaces
+  narrower grants for that program.
+- **Compound commands** (`a && b`, `a; b`, pipes) must be fully covered
+  before any part runs; approving one installs all required grants
+  atomically.
+- Output redirection and dynamically composed commands can never produce
+  reusable grants, they ask on every execution.
+
+### Grant Lifetime
+
+Grants last for the **current chat session and working directory** and are
+cleared when you start or open a different session, successfully change
+directory, or exit. 
+Active grants are visible in the
+[side panel](03_Workflow.md#status-line-and-side-panel).
+
+### `--skip-permissions` and unattended runs
+
+`--skip-permissions` automatically accepts ask-decisions **for this
+process only**, without storing grants. Hard restrictions (disabled
+tools, Plan mode, malformed requests) still apply. Headless runs have no
+approval frontend at all. See
+[Advanced Features](07_Advanced-Features.md#headless-mode) for
+pre-installing grants.
+
+## Subagents
+
+Imza can delegate work to concurrent sub-agents. Subagents have their own
+session and transcript, run inside the same working directory, and share
+your permission grants, operating under the same boundaries as the
+main agent.
+
+![Subagent run view](images/subagents.png)
+
+### Role types
+
+| Role | Used for | Mode |
+|---|---|---|
+| **Research** | read-only discovery and code review | Plan |
+| **Builder** | edits code and runs build tasks | Build |
+| **Basic** | small UI tasks such as session titles and AI review | follows the task |
+
+The main agent decides when to delegate; it can launch one to five tasks
+in a single delegation, mixing research and build tasks. Build delegation
+is only allowed from a Build parent, and subagents cannot delegate further
+or manage todos themselves.
+
+### What You See
+
+- Delegated tasks appear in the conversation with **running**,
+  **completed**, or **failed** state.
+- A subagent's Markdown transcript can be opened from its tool call in the
+  chat **even while it is still running**.
+- Completion reports are collected into the parent tool result, so the
+  main agent summarizes them for you.
+- Subagent approvals surface through the same modal queue as yours,
+  labeled with the child agent's name.
+- The [status line](03_Workflow.md#status-line-and-side-panel) shows how
+  many agents are running.
+
+Cancellation is cooperative: interrupting the turn stops subagents at
+safe boundaries.
