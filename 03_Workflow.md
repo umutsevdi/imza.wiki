@@ -1,4 +1,4 @@
-# The Plan → Build → Review workflow
+# The Plan → Build → Review Workflow
 
 Imza organizes development around three modes; the intended loop is:
 
@@ -12,7 +12,7 @@ Imza organizes development around three modes; the intended loop is:
 
 **Plan** is for understanding and designing: the agent can inspect the
 project, read files, search, fetch web pages, ask structured questions,
-and delegate research — but the mutation tools (edit, write, shell) are
+and delegate research; but the mutation tools (edit, write, shell) are
 not offered to the model at all. New sessions start in Plan mode.
 
 **Build** exposes the full mutation workflow: editing and writing files,
@@ -46,11 +46,12 @@ tools the agent may use.
 
 ### Reading the Conversation
 
-Replies stream as Markdown with syntax highlighting. **Reasoning** gets
-its own collapsible row. **Tool calls** render as compact per-tool views —
-click one to open its full output in a viewer; nothing opens
-automatically. Editing tools include a structured diff view. Session
-errors and rate-limit retry countdowns appear inline.
+Replies stream as Markdown with syntax highlighting.
+- **Reasoning** gets its own collapsible row.
+- **Tool calls** render as compact per-tool views. Click one to open its full
+output in a viewer; nothing opens automatically.
+- Editing tools include a structured diff view.
+- Session errors and rate-limit retry countdowns appear inline.
 
 ### Approvals and Questions
 
@@ -72,7 +73,7 @@ time.
 Three trigger characters open inline autocomplete (`↑`/`↓` select, Enter
 accepts, Esc closes):
 
-**Slash commands** — type `/` as the first character:
+**Slash commands**: type `/` as the first character:
 
 | Command | Action |
 |---|---|
@@ -86,13 +87,13 @@ accepts, Esc closes):
 | `/skills` | Manage discovered skills |
 | `/changelog` | Show the version history |
 
-**`$skill` mentions** — type `$` to complete skill names (see
+**`$skill` mentions**: type `$` to complete skill names (see
 [Skills](05_Skills-and-Instructions.md)). A mentioned skill is activated
 *before* your turn starts: its instructions are appended to the system
 prompt for the session. With *ask* policy an approval modal appears first.
 Project skills beat global ones on name clash.
 
-**`@file` attachments** — type `@` to complete file and directory paths
+**`@file` attachments**: type `@` to complete file and directory paths
 relative to the working directory. Accepting a file attaches its text
 content to the prompt; binary, oversized, and duplicate attachments are
 refused. Only attachments your final prompt text still references are
@@ -108,8 +109,8 @@ emits a terminal notification (OSC 9, falling back to BEL).
 
 Long histories are summarized automatically before a request when prompt
 usage reaches ~80% of the model's context limit. Only the provider-side
-context is replaced — your visible conversation keeps every item. Models
-without known pricing have no known context limit and are never compacted.
+context is replaced. Models without known pricing have no known context limit
+and are never compacted.
 
 ## Review
 
@@ -138,7 +139,7 @@ it while it runs.
 the chat opens in Plan mode, and the prompt is submitted (comments clear).
 You need at least one comment and an active model first.
 
-Review is a view over the repository — it never commits or changes files.
+Review is a view over the repository, it never commits or changes files.
 
 ## Status Line and Side Panel
 

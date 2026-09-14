@@ -1,6 +1,6 @@
-# Installation and first launch
+# Installation and First Launch
 
-## Getting a binary
+## Getting a Binary
 
 The recommended way to install Imza is a pre-built binary from the
 [releases page](https://github.com/umutsevdi/imza/releases/latest). Artifacts
@@ -13,7 +13,9 @@ are named `imza-<version>-<os>-<arch>.<ext>` and ship as native packages
   first launch to bypass Gatekeeper.
 - **Windows**: run the installer.
 
-## Building from source
+![Windows Installer](images/installer.png)
+
+## Building From Source
 
 Requires a C++23 compiler, CMake, Python 3, and libcurl.
 
@@ -29,7 +31,7 @@ sudo apt install build/*.deb     # Debian/Ubuntu
 Prefer to skip the installer? The plain binary is at
 `./build/release/imza` after the build step.
 
-## First launch
+## First Launch
 
 Run `imza` inside a project directory:
 
@@ -54,7 +56,7 @@ automatically when you exit.
 
 Installed builds check for a newer compatible release in the background at
 most once a day. When one is found, a notice appears in the side panel and
-at startup — checks never install anything on their own. To download and
+at startup. Checks never install anything on their own. To download and
 install the update:
 
 ```sh

@@ -74,8 +74,9 @@ imza --exec "update the changelog for this release" \
 
 Startup grants go into the same in-memory store as TUI approvals: they
 last for the session (or the one-shot run) and are cleared on directory
-change or exit. They never override disabled tools or mode restrictions —
-see [Permissions](06_Permissions-and-Subagents.md).
+change or exit. They never override disabled tools or mode restrictions.
+
+See [Permissions](06_Permissions-and-Subagents.md).
 
 ## Prompt Fragment Overrides
 
@@ -95,8 +96,8 @@ directory (see [Home](Home.md#configuration-file-locations)):
 | `review_plan.md` | Review → Plan handoff prompt |
 
 Ready-made copies of the default fragments ship in the repository under
-[`misc/prompts/`](https://github.com/umutsevdi/imza/tree/main/misc/prompts) —
-copy the ones you want to tweak into your `prompts/` directory as a starting
+[`misc/prompts/`](https://github.com/umutsevdi/imza/tree/main/misc/prompts).
+Copy the ones you want to tweak into your `prompts/` directory as a starting
 point.
 
 A blank or missing file falls back to the embedded default, so you can

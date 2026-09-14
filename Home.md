@@ -10,7 +10,7 @@ approval prompts.
 | **[1. Installation](01_Installation.md)** | Get a binary, build from source, first launch, updates. |
 | **[2. Connecting a model](02_Connecting-a-Model.md)** | Providers, API keys, subscriptions, local models, model & reasoning selection. |
 | **[3. The workflow](03_Workflow.md)** | Plan → Build → Review: the chat tab, prompt syntax, review pane, and how the modes interact. |
-| **[4. Sessions](04_Sessions.md)** | Persistence, restoring, deleting — in the TUI and from the CLI. |
+| **[4. Sessions](04_Sessions.md)** | Persistence, restoring, deleting chat sessions. |
 | **[5. Skills & instructions](05_Skills-and-Instructions.md)** | `$skills`, project instruction files, skill policies. |
 | **[6. Permissions & subagents](06_Permissions-and-Subagents.md)** | Approval prompts, directory & shell grants, delegation. |
 | **[7. Advanced Features](07_Advanced-Features.md)** | Headless mode, per-role subagent models, prompt overrides. |
@@ -37,8 +37,7 @@ Files that live beside it:
 | `prompts/` | Optional Markdown prompt overrides. |
 
 `$XDG_CONFIG_HOME` is only used for discovering project instruction files
-(`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`) and project skills — not for Imza's
-own configuration.
+(`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`) and project skills.
 
 Edit the config file directly with `imza --config` (opens it in `$VISUAL` or
 `$EDITOR`).
