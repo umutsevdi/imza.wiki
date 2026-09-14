@@ -1,7 +1,7 @@
-# Advanced Sections
+# Advanced Features
 This page contains workflows and special configurations `imza` allows.
 
-### Configuring Subagent Models
+## Configuring Subagent Models
 
 `/subagents` opens the role editor: `↑↓` move between roles, `←→` adjust
 the role's reasoning effort (`off low medium high`), `Enter` pick a model
@@ -48,7 +48,7 @@ Notes for scripts:
 
 - A `$skill` mention whose policy would ask is refused outright;
   pre-approve such skills in `/skills` (see
-  [Skills](05_Skills-and-Instructions.md)).
+  [Skills](05_Skills-and-Instructions)).
 - The interactive question tool is unavailable.
 - Headless runs never emit terminal notifications.
 
@@ -76,13 +76,13 @@ Startup grants go into the same in-memory store as TUI approvals: they
 last for the session (or the one-shot run) and are cleared on directory
 change or exit. They never override disabled tools or mode restrictions.
 
-See [Permissions](06_Permissions-and-Subagents.md).
+See [Permissions](06_Permissions-and-Subagents).
 
 ## Prompt Fragment Overrides
 
 Imza's built-in prompts can be replaced with
 your own Markdown files in a `prompts` directory inside the platform data
-directory (see [Home](Home.md#configuration-file-locations)):
+directory (see [Home](Home#configuration-file-locations)):
 
 | File | Overrides |
 |---|---|

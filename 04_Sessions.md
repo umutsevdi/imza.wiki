@@ -36,12 +36,12 @@ The listing shows session ID, save time, and title. Restoring switches to
 the session's saved working directory unless you pass a directory
 argument. `--session <id>` combines freely with the headless flags. 
 
-See [Advanced Features](07_Advanced-Features.md#headless-mode).
+See [Advanced Features](07_Advanced-Features#headless-mode).
 
 ## Storage
 
 Sessions live in the platform data directory (see
-[Home](Home.md#configuration-file-locations)) behind a cross-process file
+[Home](Home#configuration-file-locations)) behind a cross-process file
 lock, so concurrent Imza instances cannot corrupt each other's data. A
 background-loaded session index keeps listings fast. Only meaningful
 unsaved sessions are written.

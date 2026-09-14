@@ -18,7 +18,7 @@ not offered to the model at all. New sessions start in Plan mode.
 **Build** exposes the full mutation workflow: editing and writing files,
 running shell commands, managing a todo list, and delegating build tasks.
 Mutations are subject to the permission system (see
-[Permissions](06_Permissions-and-Subagents.md)): inside the trusted
+[Permissions](06_Permissions-and-Subagents)): inside the trusted
 workspace, reads are always automatic and edits/writes are automatic in
 Build mode; anything outside asks for approval.
 
@@ -88,7 +88,7 @@ accepts, Esc closes):
 | `/changelog` | Show the version history |
 
 **`$skill` mentions**: type `$` to complete skill names (see
-[Skills](05_Skills-and-Instructions.md)). A mentioned skill is activated
+[Skills](05_Skills-and-Instructions)). A mentioned skill is activated
 *before* your turn starts: its instructions are appended to the system
 prompt for the session. With *ask* policy an approval modal appears first.
 Project skills beat global ones on name clash.

@@ -16,7 +16,7 @@ API key if yours doesn't require one. Imza strips a trailing
 Plan offers the model no mutation tools. It can only read, search, ask,
 and delegate research. Build enables editing, writing, shell, todos, and
 build subagents. Permission grants never override mode restrictions. See
-[The workflow](03_Workflow.md).
+[The workflow](03_Workflow).
 
 ### Why is the Review tab missing?
 
@@ -36,7 +36,7 @@ cancels the newest queued message.
 Yes, automatically on exit and on `/new`, including todos, mode, title,
 and workspace. Restore with `/sessions` in the TUI or `imza --session <id>`
 from the shell. Permission grants, running agents, and pending modals are
-never saved. See [Sessions](04_Sessions.md).
+never saved. See [Sessions](04_Sessions).
 
 ### Why can't I load a session right now?
 
@@ -66,7 +66,7 @@ Grants are scoped to the current chat session and working directory; they
 are cleared when you switch sessions, change directory, or exit. Also,
 some shell constructs (output redirection, dynamic syntax) can never
 produce reusable grants and ask every time. See
-[Permissions](06_Permissions-and-Subagents.md).
+[Permissions](06_Permissions-and-Subagents).
 
 ### Can a directory grant make Plan mode edit files?
 
@@ -77,7 +77,7 @@ grants cannot re-enable a mode-restricted tool.
 
 Pre-install grants with `--allow-dir` / `--allow-cmd`, and optionally use
 `--skip-permissions` to auto-accept remaining ask-decisions for that run.
-See [Advanced Features](07_Advanced-Features.md#headless-mode).
+See [Advanced Features](07_Advanced-Features#headless-mode).
 
 ## Skills and instructions
 
@@ -87,7 +87,7 @@ Put them in `AGENTS.md` (or `CLAUDE.md`/`GEMINI.md`) at the project root.
 For reusable per-task guidance,
 create skills (`<dir>/<name>/SKILL.md` under `(.agents|.claude)/skills/` and
 friends) and mention them with `$name`. See
-[Skills and instructions](05_Skills-and-Instructions.md).
+[Skills and instructions](05_Skills-and-Instructions).
 
 ### My `$skill` mention failed in a script
 
@@ -110,7 +110,7 @@ one (you need at least one connection, use `/connect`).
 ### Imza found an update, how do I install it?
 
 Run `imza --update`. Checks happen at most once a day and never install
-on their own. See [Installation](01_Installation.md).
+on their own. See [Installation](01_Installation).
 
 ### Something looks like a bug
 

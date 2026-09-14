@@ -61,7 +61,7 @@ Grants last for the **current chat session and working directory** and are
 cleared when you start or open a different session, successfully change
 directory, or exit. 
 Active grants are visible in the
-[side panel](03_Workflow.md#status-line-and-side-panel).
+[side panel](03_Workflow#status-line-and-side-panel).
 
 ### `--skip-permissions` and unattended runs
 
@@ -69,7 +69,7 @@ Active grants are visible in the
 process only**, without storing grants. Hard restrictions (disabled
 tools, Plan mode, malformed requests) still apply. Headless runs have no
 approval frontend at all. See
-[Advanced Features](07_Advanced-Features.md#headless-mode) for
+[Advanced Features](07_Advanced-Features#headless-mode) for
 pre-installing grants.
 
 ## Subagents
@@ -104,7 +104,7 @@ or manage todos themselves.
   main agent summarizes them for you.
 - Subagent approvals surface through the same modal queue as yours,
   labeled with the child agent's name.
-- The [status line](03_Workflow.md#status-line-and-side-panel) shows how
+- The [status line](03_Workflow#status-line-and-side-panel) shows how
   many agents are running.
 
 Cancellation is cooperative: interrupting the turn stops subagents at

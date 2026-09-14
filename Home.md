@@ -7,14 +7,14 @@ approval prompts.
 
 | | |
 |---|---|
-| **[1. Installation](01_Installation.md)** | Get a binary, build from source, first launch, updates. |
-| **[2. Connecting a model](02_Connecting-a-Model.md)** | Providers, API keys, subscriptions, local models, model & reasoning selection. |
-| **[3. The workflow](03_Workflow.md)** | Plan → Build → Review: the chat tab, prompt syntax, review pane, and how the modes interact. |
-| **[4. Sessions](04_Sessions.md)** | Persistence, restoring, deleting chat sessions. |
-| **[5. Skills & instructions](05_Skills-and-Instructions.md)** | `$skills`, project instruction files, skill policies. |
-| **[6. Permissions & subagents](06_Permissions-and-Subagents.md)** | Approval prompts, directory & shell grants, delegation. |
-| **[7. Advanced Features](07_Advanced-Features.md)** | Headless mode, per-role subagent models, prompt overrides. |
-| **[8. FAQ](08_FAQ.md)** | Common questions and troubleshooting. |
+| **[1. Installation](01_Installation)** | Get a binary, build from source, first launch, updates. |
+| **[2. Connecting a model](02_Connecting-a-Model)** | Providers, API keys, subscriptions, local models, model & reasoning selection. |
+| **[3. The workflow](03_Workflow)** | Plan → Build → Review: the chat tab, prompt syntax, review pane, and how the modes interact. |
+| **[4. Sessions](04_Sessions)** | Persistence, restoring, deleting chat sessions. |
+| **[5. Skills & instructions](05_Skills-and-Instructions)** | `$skills`, project instruction files, skill policies. |
+| **[6. Permissions & subagents](06_Permissions-and-Subagents)** | Approval prompts, directory & shell grants, delegation. |
+| **[7. Advanced Features](07_Advanced-Features)** | Headless mode, per-role subagent models, prompt overrides. |
+| **[8. FAQ](08_FAQ)** | Common questions and troubleshooting. |
 
 ## Configuration file locations
 
@@ -54,16 +54,16 @@ exist).
 | Option | Description |
 |---|---|
 | `-c`, `--config` | Open the configuration file in `$VISUAL` or `$EDITOR` (creating it first if missing). |
-| `-s`, `--session <id>\|ls\|rm <id>` | Open a saved session by ID, list sessions, or delete one. See [Sessions](04_Sessions.md). |
+| `-s`, `--session <id>\|ls\|rm <id>` | Open a saved session by ID, list sessions, or delete one. See [Sessions](04_Sessions). |
 | `-M`, `--model <model>` | Override the active model for this run (requires an existing connection). |
 | `-V`, `--variant <off\|low\|default\|high>` | Override the reasoning effort for this run. |
 | `-W`, `--web <bool>` | Enable or disable the web tool family (default `true`). |
 | `-S`, `--shell <bool>` | Enable or disable the shell tool (default `true`). |
 | `-D`, `--allow-dir <directory>` | Install a startup directory grant; may be repeated. |
-| `-C`, `--allow-cmd <command>` | Install a startup shell grant; may be repeated (see [Advanced Features](07_Advanced-Features.md#headless-mode)). |
+| `-C`, `--allow-cmd <command>` | Install a startup shell grant; may be repeated (see [Advanced Features](07_Advanced-Features#headless-mode)). |
 | `--skip-permissions` | Automatically allow permission prompts for this process. |
-| `-a`, `--ask <query>` | Run a one-shot read-only **Plan** query and exit. See [Advanced Features](07_Advanced-Features.md#headless-mode). |
-| `-e`, `--exec <query>` | Run a one-shot **Build** task and exit. See [Advanced Features](07_Advanced-Features.md#headless-mode). |
+| `-a`, `--ask <query>` | Run a one-shot read-only **Plan** query and exit. See [Advanced Features](07_Advanced-Features#headless-mode). |
+| `-e`, `--exec <query>` | Run a one-shot **Build** task and exit. See [Advanced Features](07_Advanced-Features#headless-mode). |
 | `--update` | Check for, download, and install the latest release. |
 | `-v`, `--version` | Print the version. |
 

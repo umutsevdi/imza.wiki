@@ -48,7 +48,7 @@ modal opens automatically:
 ![First launch: connections modal](images/first-launch.png)
 
 Add a provider and pick a model (see
-[Connecting a model](02_Connecting-a-Model.md)); after that you land in the
+[Connecting a model](02_Connecting-a-Model)); after that you land in the
 chat with a fresh session in **Plan** mode. Sessions are saved
 automatically when you exit.
 

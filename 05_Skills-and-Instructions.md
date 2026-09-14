@@ -33,7 +33,7 @@ wins.
 Two paths, same behavior:
 
 - **You mention it**: type `$name` in the prompt (autocomplete on `$`)
-  see [the workflow page](03_Workflow.md).
+  see [the workflow page](03_Workflow).
 - **The model requests it** through its `skill` tool, optionally with an
   explicit `project` or `global` scope.
 

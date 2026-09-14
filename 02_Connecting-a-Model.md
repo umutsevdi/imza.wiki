@@ -63,4 +63,4 @@ Your model and variant choices persist and are reused next session.
 Override for one run with `imza --model|-M <model>` /
 `--variant|-V <variant>`.
 
-See the [command line reference](Home.md#command-line-reference).
+See the [command line reference](Home#command-line-reference).
