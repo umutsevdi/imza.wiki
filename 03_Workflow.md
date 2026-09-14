@@ -1,4 +1,4 @@
-# The Plan → Build → Review Workflow
+# The Workflow
 
 Imza organizes development around three modes; the intended loop is:
 
