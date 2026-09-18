@@ -69,7 +69,7 @@ Active grants are visible in the
 process only**, without storing grants. Hard restrictions (disabled
 tools, Plan mode, malformed requests) still apply. Headless runs have no
 approval frontend at all. See
-[Advanced Features](07_Advanced-Features#headless-mode) for
+[Advanced Features](08_Advanced-Features#headless-mode) for
 pre-installing grants.
 
 ## Subagents

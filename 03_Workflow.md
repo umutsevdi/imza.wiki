@@ -18,7 +18,7 @@ not offered to the model at all. New sessions start in Plan mode.
 **Build** exposes the full mutation workflow: editing and writing files,
 running shell commands, managing a todo list, and delegating build tasks.
 Mutations are subject to the permission system (see
-[Permissions](06_Permissions-and-Subagents)): inside the trusted
+[Permissions](07_Permissions-and-Subagents)): inside the trusted
 workspace, reads are always automatic and edits/writes are automatic in
 Build mode; anything outside asks for approval.
 
@@ -104,6 +104,9 @@ retained on submit.
 `Esc` during a turn requests a cooperative interrupt; workers stop at safe
 boundaries. When the session goes idle (or a modal needs attention) Imza
 emits a terminal notification (OSC 9, falling back to BEL).
+
+`Ctrl+S` opens a second, Plan-pinned chat beside this one for side
+questions; see [the Sidechat](06_Sidechat).
 
 ### Context Compaction
 

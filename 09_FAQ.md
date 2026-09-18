@@ -66,7 +66,7 @@ Grants are scoped to the current chat session and working directory; they
 are cleared when you switch sessions, change directory, or exit. Also,
 some shell constructs (output redirection, dynamic syntax) can never
 produce reusable grants and ask every time. See
-[Permissions](06_Permissions-and-Subagents).
+[Permissions](07_Permissions-and-Subagents).
 
 ### Can a directory grant make Plan mode edit files?
 
@@ -77,7 +77,7 @@ grants cannot re-enable a mode-restricted tool.
 
 Pre-install grants with `--allow-dir` / `--allow-cmd`, and optionally use
 `--skip-permissions` to auto-accept remaining ask-decisions for that run.
-See [Advanced Features](07_Advanced-Features#headless-mode).
+See [Advanced Features](08_Advanced-Features#headless-mode).
 
 ## Skills and instructions
 

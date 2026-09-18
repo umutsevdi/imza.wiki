@@ -76,7 +76,7 @@ Startup grants go into the same in-memory store as TUI approvals: they
 last for the session (or the one-shot run) and are cleared on directory
 change or exit. They never override disabled tools or mode restrictions.
 
-See [Permissions](06_Permissions-and-Subagents).
+See [Permissions](07_Permissions-and-Subagents).
 
 ## Prompt Fragment Overrides
 

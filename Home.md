@@ -12,9 +12,10 @@ approval prompts.
 | **[3. The workflow](03_Workflow)** | Plan → Build → Review: the chat tab, prompt syntax, review pane, and how the modes interact. |
 | **[4. Sessions](04_Sessions)** | Persistence, restoring, deleting chat sessions. |
 | **[5. Skills & instructions](05_Skills-and-Instructions)** | `$skills`, project instruction files, skill policies. |
-| **[6. Permissions & subagents](06_Permissions-and-Subagents)** | Approval prompts, directory & shell grants, delegation. |
-| **[7. Advanced Features](07_Advanced-Features)** | Headless mode, per-role subagent models, prompt overrides. |
-| **[8. FAQ](08_FAQ)** | Common questions and troubleshooting. |
+| **[6. Sidechat](06_Sidechat)** | A second Plan-pinned chat beside your session: `Ctrl+S`, lazy context snapshot, no persistence. |
+| **[7. Permissions & subagents](07_Permissions-and-Subagents)** | Approval prompts, directory & shell grants, delegation. |
+| **[8. Advanced Features](08_Advanced-Features)** | Headless mode, per-role subagent models, prompt overrides. |
+| **[9. FAQ](09_FAQ)** | Common questions and troubleshooting. |
 
 ## Configuration file locations
 
@@ -60,10 +61,10 @@ exist).
 | `-W`, `--web <bool>` | Enable or disable the web tool family (default `true`). |
 | `-S`, `--shell <bool>` | Enable or disable the shell tool (default `true`). |
 | `-D`, `--allow-dir <directory>` | Install a startup directory grant; may be repeated. |
-| `-C`, `--allow-cmd <command>` | Install a startup shell grant; may be repeated (see [Advanced Features](07_Advanced-Features#headless-mode)). |
+| `-C`, `--allow-cmd <command>` | Install a startup shell grant; may be repeated (see [Advanced Features](08_Advanced-Features#headless-mode)). |
 | `--skip-permissions` | Automatically allow permission prompts for this process. |
-| `-a`, `--ask <query>` | Run a one-shot read-only **Plan** query and exit. See [Advanced Features](07_Advanced-Features#headless-mode). |
-| `-e`, `--exec <query>` | Run a one-shot **Build** task and exit. See [Advanced Features](07_Advanced-Features#headless-mode). |
+| `-a`, `--ask <query>` | Run a one-shot read-only **Plan** query and exit. See [Advanced Features](08_Advanced-Features#headless-mode). |
+| `-e`, `--exec <query>` | Run a one-shot **Build** task and exit. See [Advanced Features](08_Advanced-Features#headless-mode). |
 | `--update` | Check for, download, and install the latest release. |
 | `-v`, `--version` | Print the version. |
 

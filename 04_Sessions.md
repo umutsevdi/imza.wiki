@@ -36,7 +36,7 @@ The listing shows session ID, save time, and title. Restoring switches to
 the session's saved working directory unless you pass a directory
 argument. `--session <id>` combines freely with the headless flags. 
 
-See [Advanced Features](07_Advanced-Features#headless-mode).
+See [Advanced Features](08_Advanced-Features#headless-mode).
 
 ## Storage
 
