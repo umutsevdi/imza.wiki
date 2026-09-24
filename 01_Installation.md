@@ -28,8 +28,20 @@ cmake --build build --target package
 sudo apt install build/*.deb     # Debian/Ubuntu
 ```
 
-Prefer to skip the installer? The plain binary is at
-`./build/release/imza` after the build step.
+Packages install under the configured prefix, which defaults to `/usr/local`.
+To use another prefix:
+
+```sh
+cmake -B build \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_INSTALL_PREFIX=/your/prefix
+```
+
+If you prefer not to install a package, the built binary is available at:
+```text
+./build/release/imza
+```
+
 
 ## First Launch
 
