@@ -94,6 +94,7 @@ directory (see [Home](Home#configuration-file-locations)):
 | `compaction.md` | History compaction prompt |
 | `review.md` | AI review prompt |
 | `review_plan.md` | Review → Plan handoff prompt |
+| `plan_annotations.md` | Revise-plan prompt (applies the notes you pinned to the plan document) |
 
 Ready-made copies of the default fragments ship in the repository under
 [`misc/prompts/`](https://github.com/umutsevdi/imza/tree/main/misc/prompts).

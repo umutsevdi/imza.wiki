@@ -7,12 +7,13 @@ approval prompts.
 
 | | |
 |---|---|
+| **[10. Features & roadmap](10_Features-and-Roadmap)** | The complete feature inventory and planned work. |
 | **[1. Installation](01_Installation)** | Get a binary, build from source, first launch, updates. |
 | **[2. Connecting a model](02_Connecting-a-Model)** | Providers, API keys, subscriptions, local models, model & reasoning selection. |
-| **[3. The workflow](03_Workflow)** | Plan → Build → Review: the chat tab, prompt syntax, review pane, and how the modes interact. |
+| **[3. The workflow](03_Workflow)** | Plan → Build → Review: the plan document, the chat tab, prompt syntax, and the review pane. |
 | **[4. Sessions](04_Sessions)** | Persistence, restoring, deleting chat sessions. |
 | **[5. Skills & instructions](05_Skills-and-Instructions)** | `$skills`, project instruction files, skill policies. |
-| **[6. Sidechat](06_Sidechat)** | A second Plan-pinned chat beside your session: `Ctrl+S`, lazy context snapshot, no persistence. |
+| **[6. Sidechat](06_Sidechat)** | A second Plan-pinned chat beside Build and Review: `Ctrl+S`, lazy context snapshot, no persistence. |
 | **[7. Permissions & subagents](07_Permissions-and-Subagents)** | Approval prompts, directory & shell grants, delegation. |
 | **[8. Advanced Features](08_Advanced-Features)** | Headless mode, per-role subagent models, prompt overrides. |
 | **[9. FAQ](09_FAQ)** | Common questions and troubleshooting. |

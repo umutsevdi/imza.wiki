@@ -6,8 +6,10 @@ restored later, including their mode, todos, title, and workspace.
 ## What is Saved
 
 The conversation (user and assistant turns, tool calls and results),
-todos, compacted-context metadata, the session mode (Plan/Build), the
-title, and the working directory it belongs to.
+todos, every revision of the session's
+[plan document](03_Workflow#the-plan-document), compacted-context
+metadata, the session mode (Plan/Build), the title, and the working
+directory it belongs to.
 
 Runtime-only state is never saved: permission grants, running subagents,
 pending modals, and interrupt state start fresh on restore. Provider

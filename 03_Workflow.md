@@ -11,13 +11,15 @@ Imza organizes development around three modes; the intended loop is:
 ## Plan and Build
 
 **Plan** is for understanding and designing: the agent can inspect the
-project, read files, search, fetch web pages, ask structured questions,
-and delegate research; but the mutation tools (edit, write, shell) are
-not offered to the model at all. New sessions start in Plan mode.
+project, read files, search, fetch web pages, ask questions,
+and delegate research without modifying files. New sessions start in Plan mode,
+and depending on complexity of the task, agent may create a
+[plan document](#the-plan-document). Research and explanation turns simply end
+in an answer; ask for a plan when you want one (*"draft the plan for this"*).
 
 **Build** exposes the full mutation workflow: editing and writing files,
-running shell commands, managing a todo list, and delegating build tasks.
-Mutations are subject to the permission system (see
+running shell commands, guided by the approved plan when one exists. Mutations
+are subject to the permission system (see
 [Permissions](07_Permissions-and-Subagents)): inside the trusted
 workspace, reads are always automatic and edits/writes are automatic in
 Build mode; anything outside asks for approval.
@@ -25,10 +27,44 @@ Build mode; anything outside asks for approval.
 Moving between Plan and Build changes which tools the *next* turn
 receives. Permission grants cannot override mode restrictions.
 
+## The Plan Document
+
+A plan document is Imza's record of what the work should do. The agent
+writes it as Markdown against a formal structure.
+
+The document belongs to the session, not the transcript, and nothing
+about it is destructive: every revision is kept. All plans and revisions
+are accessible through sidebar.
+
+On the Plan tab, the document pane sits beside the chat: side by side on
+wide terminals (chat left, roughly half each), alternating full-pane
+views on narrow ones. `Ctrl+S` or clicking a pane moves focus between
+them.
+
+### Annotating the Plan
+
+With the document pane focused you can pin notes to it; the document
+itself is only ever changed by the agent.
+
+**Revise Plan** submits the notes as a single Plan-mode turn (queued if
+a turn is already running); the agent applies them to the document,
+producing a new revision. Notes anchored to moved content are delivered
+marked *(stale)*.
+
+### From Plan to Build
+
+Switching to Build submits the current plan to the agent once as a
+context message; from then on the plan is the contract the build work
+follows, and the agent re-reads it whenever it needs to. The plan is
+frozen in Build mode, the agent cannot revise it there, and if you
+change it back in Plan mode, the next Build turn is told the plan
+changed. Switching modes itself is always free and instant.
+
 ## The Chat Tab
 
 The chat pane is shared by Plan and Build; the mode only changes which
-tools the agent may use.
+tools the agent may use. On Plan the chat shares the tab with the plan
+document once one exists (see above).
 
 ![Chat pane](images/chat.png)
 
@@ -105,8 +141,8 @@ retained on submit.
 boundaries. When the session goes idle (or a modal needs attention) Imza
 emits a terminal notification (OSC 9, falling back to BEL).
 
-`Ctrl+S` opens a second, Plan-pinned chat beside this one for side
-questions; see [the Sidechat](06_Sidechat).
+`Ctrl+S` switches between the panes of the active tab: chat and plan
+document on Plan, chat and [Sidechat](06_Sidechat) on Build and Review.
 
 ### Context Compaction
 
@@ -138,9 +174,10 @@ subagent under prompt/token/time caps; findings arrive structured
 same list as manual comments. You can watch its live transcript or cancel
 it while it runs.
 
-**Plan** hands all comments back: they are formatted as a planning prompt,
-the chat opens in Plan mode, and the prompt is submitted (comments clear).
-You need at least one comment and an active model first.
+**Send to Plan** hands all comments back and agent writes a
+[revision plan](#the-plan-document) based on your comments. You can annotate
+and send to Build like any other. You need at least one comment and an active
+model first.
 
 Review is a view over the repository, it never commits or changes files.
 
@@ -152,7 +189,9 @@ the context limit with percentage (or raw tokens without known pricing),
 total session cost, running subagents (or `Caching…` during discovery),
 the working directory with Git branch, and the version.
 
-The side panel collects the agent's **todos**, **changed files** (linking
-into review), **review comments**, **context** (instruction file,
-attachments, loaded skills), **permission grants**, and an **update
-notice**. The narrow layout trims it to todos and review comments.
+The side panel collects the agent's **todos**, the session's **plans**
+(previous revisions stay readable; clicking one opens it in a viewer),
+**changed files** (linking into review), **review comments**,
+**context** (instruction file, attachments, loaded skills),
+**permission grants**, and an **update notice**. The narrow layout trims
+it to todos and review comments.

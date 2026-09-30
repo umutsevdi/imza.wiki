@@ -1,11 +1,13 @@
 # The Sidechat
 
-The Sidechat is a second chat pane that lives beside your current session.
+The Sidechat is a second, read-only chat pane during Build and Review modes. 
+`Ctrl+S` toggles it. On the Plan tab the companion pane is the
+[plan document](03_Workflow#the-plan-document) instead, and `Ctrl+S`
+moves focus between it and the chat.
+
 Use it for quick side questions (*"what does this error mean?", "find
 where X is implemented"*) without polluting the main conversation or
 spending its context.
-
-Use `Ctrl+S` to toggle the Sidechat.
 
 ![Sidechat open beside the main chat](images/sidechat.png)
 
@@ -28,10 +30,10 @@ main chat offers.
 
 Two deliberate restrictions:
 
-- **Plan-only.** The sidechat is pinned to Plan mode: it can read files,
-  search, fetch web pages, run shell commands, ask you questions, and load
-  skills, but it never edits or writes files. `Tab` keeps cycling the
-  *main* pane's mode; nothing moves the sidechat out of Plan.
+- **Plan-pinned.** The sidechat runs in Plan mode: it can read files,
+search, fetch web pages, run shell commands, ask you questions, and load
+skills, but it never edits or writes files. `Tab` keeps cycling the
+*main* pane's mode; nothing moves the sidechat out of Plan.
 - **No delegation.** The sidechat has no subagents and no todo list.
 
 For the permission angle (approvals, grants shared with the main

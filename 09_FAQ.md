@@ -13,10 +13,18 @@ API key if yours doesn't require one. Imza strips a trailing
 
 ### What is the difference between Plan and Build?
 
-Plan offers the model no mutation tools. It can only read, search, ask,
-and delegate research. Build enables editing, writing, shell, todos, and
-build subagents. Permission grants never override mode restrictions. See
-[The workflow](03_Workflow).
+Plan offers the model no mutation tools: it can only read, search, ask,
+and delegate research. What it can do is produce a
+[plan document](03_Workflow#the-plan-document), the contract the
+following Build turn (editing, writing, shell, todos, build subagents)
+carries out. Permission grants never override mode restrictions.
+
+### Where do I find my previous plans?
+
+Every plan revision is kept for the session. The side panel's **Plans**
+widget lists them (the current revision is marked live); clicking a row
+opens that revision in a viewer. See
+[The plan document](03_Workflow#the-plan-document).
 
 ### Why is the Review tab missing?
 
