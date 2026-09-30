@@ -6,7 +6,7 @@ Imza organizes development around three modes; the intended loop is:
 
 `Tab` cycles the workflow tabs; `Ctrl+C` exits.
 
-![Layout](images/layout.png)
+![Layout](images/layout-new.png)
 
 ## Plan and Build
 
@@ -40,6 +40,8 @@ On the Plan tab, the document pane sits beside the chat: side by side on
 wide terminals (chat left, roughly half each), alternating full-pane
 views on narrow ones. `Ctrl+S` or clicking a pane moves focus between
 them.
+
+![Plan Document](images/plan-document.png)
 
 ### Annotating the Plan
 
