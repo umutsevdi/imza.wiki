@@ -1,3 +1,6 @@
+
+![Layout](images/layout-new.png)
+
 Welcome to the Imza user wiki. Imza is a terminal-based coding agent: open
 it in a project directory, connect any OpenAI-compatible or
 Anthropic-compatible model, and describe the outcome you want. Imza reads

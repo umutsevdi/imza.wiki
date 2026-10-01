@@ -6,8 +6,6 @@ Imza organizes development around three modes; the intended loop is:
 
 `Tab` cycles the workflow tabs; `Ctrl+C` exits.
 
-![Layout](images/layout-new.png)
-
 ## Plan and Build
 
 **Plan** is for understanding and designing: the agent can inspect the
