@@ -10,7 +10,6 @@ approval prompts.
 
 | | |
 |---|---|
-| **[10. Features & roadmap](10_Features-and-Roadmap)** | The complete feature inventory and planned work. |
 | **[1. Installation](01_Installation)** | Get a binary, build from source, first launch, updates. |
 | **[2. Connecting a model](02_Connecting-a-Model)** | Providers, API keys, subscriptions, local models, model & reasoning selection. |
 | **[3. The workflow](03_Workflow)** | Plan → Build → Review: the plan document, the chat tab, prompt syntax, and the review pane. |
@@ -20,6 +19,7 @@ approval prompts.
 | **[7. Permissions & subagents](07_Permissions-and-Subagents)** | Approval prompts, directory & shell grants, delegation. |
 | **[8. Advanced Features](08_Advanced-Features)** | Headless mode, per-role subagent models, prompt overrides. |
 | **[9. FAQ](09_FAQ)** | Common questions and troubleshooting. |
+| **[10. Features & roadmap](10_Features-and-Roadmap)** | The complete feature inventory and planned work. |
 
 ## Configuration file locations
 
