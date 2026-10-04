@@ -49,8 +49,6 @@ filterable by text, with provider, model id, and context window size where
 known. Your current model is tagged `· current` at the top. Enter to
 switch. Embedding, speech, and image-generation models are hidden.
 
-![Model picker](images/model-picker.png)
-
 ## Reasoning Effort
 
 `/variant` chooses the reasoning effort sent with each request:
