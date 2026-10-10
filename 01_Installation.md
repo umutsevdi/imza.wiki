@@ -4,8 +4,8 @@
 
 The recommended way to install Imza is a pre-built binary from the
 [releases page](https://github.com/umutsevdi/imza/releases/latest). Artifacts
-are named `imza-<version>-<os>-<arch>.<ext>` and ship as native packages
-(`.deb`, `.rpm`, `.dmg`, `.msi`, …).
+are named `imza-<version>-<os>-<arch>.<ext>` and ship as native packages:
+`.deb` and `.rpm` on Linux, `.pkg` on macOS, and `.exe` on Windows.
 
 - **Debian/Ubuntu**: `sudo apt install ./imza-<version>-linux-x64.deb`
 - **Fedora/RHEL**: `sudo dnf install ./imza-<version>-linux-x64.rpm`
@@ -17,16 +17,22 @@ are named `imza-<version>-<os>-<arch>.<ext>` and ship as native packages
 
 ## Building From Source
 
-Requires a C++23 compiler, CMake, Python 3, and libcurl.
+Requires a C++23 compiler, CMake 3.31 or newer, Python 3.10 or newer, and
+libcurl.
 
 ```sh
 git clone https://github.com/umutsevdi/imza
 cd imza
 git submodule update --init --recursive
 cmake -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build --target package
-sudo apt install build/*.deb     # Debian/Ubuntu
+cmake --build build
+cpack --config build/CPackConfig.cmake -G DEB -B build   # Debian/Ubuntu
+sudo apt install build/imza-*.deb
 ```
+
+On Linux the generator is `DEB;RPM`. Build only the one you need as above;
+the RPM path requires `rpmbuild`. On macOS use `-G productbuild` for a
+`.pkg`.
 
 Packages install under the configured prefix, which defaults to `/usr/local`.
 To use another prefix:
@@ -79,4 +85,4 @@ This detects your OS and package manager, downloads the matching native
 installer, and launches it.
 
 `imza --version` prints the version; `imza --help` lists every
-command-line option (`imza --help` also lists them).
+command-line option.

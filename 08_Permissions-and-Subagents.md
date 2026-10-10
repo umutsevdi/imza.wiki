@@ -4,7 +4,7 @@
 
 Imza asks before doing anything potentially destructive, and remembers
 approvals for the session. It is an approval and policy layer, **not** an
-operating-system sandbox: it does not prove arbitrary shell behavior safe
+operating-system sandbox: it does not make arbitrary shell behavior safe
 or isolate processes from the rest of your machine. Treat approvals the
 way you would treat running a command yourself.
 
@@ -53,23 +53,53 @@ immediately before execution.
   before any part runs; approving one installs all required grants
   atomically.
 - Output redirection and dynamically composed commands can never produce
-  reusable grants, they ask on every execution.
+  reusable grants; they ask on every execution.
+
+### Persistent Grants
+
+Grants you approve during a session are forgotten when it ends. To approve
+the same things on every run, list them in your configuration — open it
+with `imza --config` and add an `allow` section:
+
+```json
+{
+  "allow": {
+    "directories": ["/home/me/notes", "scratch"],
+    "commands": [
+      { "program": "rg" },
+      { "program": "git", "subcommand": "push" }
+    ]
+  }
+}
+```
+
+- `directories` covers each directory and everything beneath it. Paths can
+  be absolute, or relative to the directory you start Imza in. Entries that
+  no longer exist are ignored rather than stopping startup.
+- `commands` names a program, optionally narrowed to one subcommand. Omit
+  the `subcommand` field to approve every subcommand of that program, just
+  as approving them one by one eventually would.
+
+These grants are loaded at startup alongside `--allow-dir` and
+`--allow-cmd`. They still only authorize what they name: everything else is
+evaluated exactly as before, and Plan mode, disabled tools, and malformed
+requests are unaffected.
 
 ### Grant Lifetime
 
 Grants last for the **current chat session and working directory** and are
 cleared when you start or open a different session, successfully change
-directory, or exit. 
+directory, or exit.
 Active grants are visible in the
 [side panel](03_Workflow#status-line-and-side-panel).
 
-### `--skip-permissions` and unattended runs
+### `--skip-permissions` and Unattended Runs
 
 `--skip-permissions` automatically accepts ask-decisions **for this
 process only**, without storing grants. Hard restrictions (disabled
 tools, Plan mode, malformed requests) still apply. Headless runs have no
 approval frontend at all. See
-[Advanced Features](08_Advanced-Features#headless-mode) for
+[Advanced Features](09_Advanced-Features#headless-mode) for
 pre-installing grants.
 
 ## Subagents
@@ -81,7 +111,7 @@ main agent.
 
 ![Subagent run view](images/subagents.png)
 
-### Role types
+### Role Types
 
 | Role | Used for | Mode |
 |---|---|---|

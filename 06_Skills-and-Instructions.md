@@ -55,7 +55,7 @@ Skills without an explicit policy default to **ask**. Policies persist in
 your configuration. Manage them in `/skills`: `↑↓` rows · `←→`/`Space`
 cycle policy · `Enter` save · `Esc` close without saving.
 
-## Project instructions
+## Project Instructions
 
 When Imza opens a project it looks for an agent instruction file at the
 project root:
@@ -72,3 +72,23 @@ of the system prompt for every turn in that workspace.
 The project root is the enclosing Git repository root, or the working
 directory itself when no repository is found. Changing the working
 directory rescans instructions, skills, and repository state.
+
+### Additional Instruction Files
+
+Your configuration can name extra files to load after the project
+instruction file, which is useful for conventions that live outside it
+(for example a shared house style, or guidelines you do not want to commit
+to the repository). Open the configuration with `imza --config` and add an
+`instructions` list:
+
+```json
+{
+  "instructions": ["CONTRIBUTING.md", "docs/style.md", "/home/me/rules.md"]
+}
+```
+
+Paths are resolved relative to the project root — or the working directory
+when there is no project root — and absolute paths are used as given. Each
+file is appended in the order listed, under the same size cap as
+`AGENTS.md`. Files that do not exist are skipped, so one list can be
+shared across machines.

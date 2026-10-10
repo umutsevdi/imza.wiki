@@ -3,7 +3,8 @@
 Imza is model-agnostic: it talks to OpenAI-compatible endpoints and the
 Anthropic Messages API, including locally hosted models. Bring your own API
 key, your own subscription (where supported), or your own local server.
-Open the connections screen at any time with `/connect`.
+Open the connections screen at any time with `/connect`. To connect
+external tool servers instead, see [MCP servers](04_MCP-Servers).
 
 ![Connections modal](images/connections.png)
 
@@ -24,22 +25,23 @@ In the **Add Provider** section:
    shows `✓ <N> models`, the button becomes **Save**.
 
 Existing connections are listed at the top with status (`✓` ready, `✗`
-failed, `⟳` fetching), masked key, and model count. Press `d` on a row to
+failed, `⟳` fetching), masked key, and model count. Press `DEL` on a row to
 remove it (confirm with `y`); the last remaining connection cannot be
 removed.
 
-Keyboard: `↑↓` navigate · `Enter`/`d` remove · `Esc` close · `F5` refresh
+Keyboard: `↑↓` navigate · `Enter`/`DEL` remove · `Esc` close · `F5` refresh
 model lists.
 
 ## Subscription Sign-In (ChatGPT Plans)
 
 Pick the **subscription** entry in the provider picker and the API-key
 field is replaced by a sign-in pane:
+
 - Imza requests a device code.
-- Opens the verification page in your browser
-- Polls until you approve (or a fifteen-minute limit expires).
-- Credentials are stored on the connection
-and refreshed automatically before they expire.
+- Imza opens the verification page in your browser.
+- Imza polls until you approve (or a fifteen-minute limit expires).
+- Credentials are stored on the connection and refreshed automatically
+  before they expire.
 - Use a different **Label** to sign in with multiple accounts.
 
 ## Choosing the Active Model
@@ -61,4 +63,4 @@ Your model and variant choices persist and are reused next session.
 Override for one run with `imza --model|-M <model>` /
 `--variant|-V <variant>`.
 
-See the [command line reference](Home#command-line-reference).
+See the [command line reference](Home#command-line).

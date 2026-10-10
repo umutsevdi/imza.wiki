@@ -3,7 +3,7 @@
 Every conversation is a session. Sessions persist automatically and can be
 restored later, including their mode, todos, title, and workspace.
 
-## What is Saved
+## What Is Saved
 
 The conversation (user and assistant turns, tool calls and results),
 todos, every revision of the session's
@@ -19,10 +19,10 @@ credentials and preferences live in configuration, not in sessions.
 
 - Exiting Imza saves the session automatically, then lists recent
   sessions.
-- `/sessions` opens the session manager: `↑↓` choose, `Enter` load, `d`
+- `/sessions` opens the session manager: `↑↓` choose, `Enter` load, `DEL`
   delete (with confirmation), `Esc` close.
 - `/new` saves the current session and starts a fresh one.
-- Loading is refused while the current session still has pending work finish or interrupt first.
+- Loading is refused while the current session still has pending work. Finish or interrupt first.
 - Loading a session switches to its saved working directory; a workspace
   path that no longer exists falls back to the current directory.
 
@@ -36,9 +36,9 @@ imza --session rm <id>       # delete a session
 
 The listing shows session ID, save time, and title. Restoring switches to
 the session's saved working directory unless you pass a directory
-argument. `--session <id>` combines freely with the headless flags. 
+argument. `--session <id>` combines freely with the headless flags.
 
-See [Advanced Features](08_Advanced-Features#headless-mode).
+See [Advanced Features](09_Advanced-Features#headless-mode).
 
 ## Storage
 

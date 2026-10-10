@@ -1,6 +1,6 @@
 # The Sidechat
 
-The Sidechat is a second, read-only chat pane during Build and Review modes. 
+The Sidechat is a second, read-only chat pane during Build and Review modes.
 `Ctrl+S` toggles it. On the Plan tab the companion pane is the
 [plan document](03_Workflow#the-plan-document) instead, and `Ctrl+S`
 moves focus between it and the chat.
@@ -13,17 +13,17 @@ spending its context.
 
 ## First Prompt Loads the Context
 
-When you send your **first prompt**, sidechat imports a bounded summary of the
-main conversation. 
+When you send your **first prompt**, the sidechat imports a bounded summary of the
+main conversation.
 
 The snapshot is then **fixed**: later main-chat messages are *not*
-imported. `Ctrl+R` clears the sidechat: its own history and the imported
+imported. `F5` clears the sidechat: its own history and the imported
 context are dropped, and the next prompt loads a fresh snapshot of the
 current main conversation.
 
 ## What the Sidechat Can Do
 
-It is a real conversation, not a viewer: replies stream with reasoning and
+It is a full conversation: replies stream with reasoning and
 tool-call views, you can queue prompts while it works, recall input
 history, and click tool calls to inspect their output; everything the
 main chat offers.
@@ -37,10 +37,9 @@ skills, but it never edits or writes files. `Tab` keeps cycling the
 - **No delegation.** The sidechat has no subagents and no todo list.
 
 For the permission angle (approvals, grants shared with the main
-session), see [Permissions](07_Permissions-and-Subagents).
+session), see [Permissions](08_Permissions-and-Subagents).
 
 ## Persistence and Cost
 
-- Sidechat messages are not stored in session and are erased immediately with
-`Ctrl+R`.
-- The sidechat header shows its own running usage so you can keep an eye on it.
+- Sidechat messages are not saved to the session; `F5` clears them at once.
+- The sidechat header shows its own running usage, so you can track its cost.

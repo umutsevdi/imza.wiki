@@ -1,17 +1,17 @@
 # Advanced Features
-This page contains workflows and special configurations `imza` allows.
+
+This page covers workflows and configuration that go beyond the default setup.
 
 ## Configuring Subagent Models
 
-`/subagents` opens the role editor: `↑↓` move between roles, `←→` adjust
-the role's reasoning effort (`off low medium high`), `Enter` pick a model
-(filterable like `/model`, plus `<Default>` = the main chat model), `Esc`
-close. Roles without an explicit model fall back to the main selection.
+`/subagents` opens the role editor. Each role can take its own reasoning
+effort and model; a role without an explicit model falls back to the main
+selection. The footer shows the keys for the focused control.
 
 ## Headless Mode
 
 Headless mode runs Imza without the terminal UI. It uses the same core, tools,
-providers, and permission logic as the TUI; there is simply no modal front-end
+providers, and permission logic as the TUI; there is no modal front-end
 attached.
 
 ```sh
@@ -21,7 +21,8 @@ imza --ask "summarize the architecture of this repo"
 imza --session my-session-id --exec "finish the TODOs in NOTES.md"
 ```
 
-`--ask` runs one Plan-mode turn (read-only: no edits, no shell); `--exec`
+`--ask` runs one Plan-mode turn (read-only: no edits or writes, shell
+limited to read-only commands); `--exec`
 runs one Build-mode turn subject to permissions. Final assistant content
 goes to **stdout**, diagnostics to **stderr**, and update banners are
 suppressed.
@@ -48,11 +49,11 @@ Notes for scripts:
 
 - A `$skill` mention whose policy would ask is refused outright;
   pre-approve such skills in `/skills` (see
-  [Skills](05_Skills-and-Instructions)).
+  [Skills](06_Skills-and-Instructions)).
 - The interactive question tool is unavailable.
 - Headless runs never emit terminal notifications.
 
-### Exit codes
+### Exit Codes
 
 | Code | Meaning |
 |---|---|
@@ -76,30 +77,21 @@ Startup grants go into the same in-memory store as TUI approvals: they
 last for the session (or the one-shot run) and are cleared on directory
 change or exit. They never override disabled tools or mode restrictions.
 
-See [Permissions](07_Permissions-and-Subagents).
+See [Permissions](08_Permissions-and-Subagents).
 
 ## Prompt Fragment Overrides
 
-Imza's built-in prompts can be replaced with
-your own Markdown files in a `prompts` directory inside the platform data
-directory (see [Home](Home#configuration-file-locations)):
+Imza's built-in prompts can be replaced with your own Markdown files in a
+`prompts` directory inside the platform data directory (see
+[Home](Home#configuration-file-locations)). Each file overrides one prompt
+fragment: the main system prompt, the subagent prompts, title generation,
+history compaction, AI review, the Review → Plan handoff, and the revise-plan
+prompt.
 
-| File | Overrides |
-|---|---|
-| `system.md` | The main agent system prompt |
-| `subagent.md` | Shared subagent system prompt |
-| `subagent_research.md` | Research subagent prompt |
-| `subagent_build.md` | Build subagent prompt |
-| `title.md` | Session title generation prompt |
-| `compaction.md` | History compaction prompt |
-| `review.md` | AI review prompt |
-| `review_plan.md` | Review → Plan handoff prompt |
-| `plan_annotations.md` | Revise-plan prompt (applies the notes you pinned to the plan document) |
-
-Ready-made copies of the default fragments ship in the repository under
+Ready-made copies of every default fragment ship in the repository under
 [`misc/prompts/`](https://github.com/umutsevdi/imza/tree/main/misc/prompts).
-Copy the ones you want to tweak into your `prompts/` directory as a starting
-point.
+That directory is the current list; copy the ones you want to tweak into your
+`prompts/` directory as a starting point.
 
 A blank or missing file falls back to the embedded default, so you can
 override just the fragments you care about. Imza picks up the files the

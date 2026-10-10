@@ -1,9 +1,9 @@
-# Features and roadmap
+# Features and Roadmap
 
 The complete inventory of what Imza does today and what is planned next.
 For day-to-day usage, start with the [user guide](Home).
 
-## Workflow and review
+## Workflow and Review
 
 - Plan, Build, and Review modes
 - Interactive diffs
@@ -13,26 +13,37 @@ For day-to-day usage, start with the [user guide](Home).
 - Prompt queueing and generation interruption
 - Sidechat
 
-## Agent execution
+## Agent Execution
 
 - File reading, editing, and shell execution
-- Sandboxed composable tool execution
+- Composable tool execution behind a single permission gate
 - Concurrent subagents
 - Persistent subagent transcripts
 - Configurable subagents
 - Web search and page fetching
 - Skills and project instructions
-- `@path` file attachments
-- `$skill` skill attachments
+- `@file` file attachments
+- `$skill` skill mentions
 - Image and multimodal prompt attachments
 
-## Permissions and control
+## MCP Servers
+
+- Remote MCP servers (HTTP) via the `/mcp` dialog
+- Local MCP servers (stdio) that run as child processes
+- Curated catalog of popular services, plus custom endpoints
+- Browser sign-in (OAuth) for services like Cloudflare, Linear, and Slack,
+  with background token renewal
+- Live tool updates and automatic reconnection
+- Per-server timeouts and `${VAR}` environment references
+- Connected servers surfaced in the sidebar and to the agent
+
+## Permissions and Control
 
 - Tool approval flows
 - Scoped filesystem and skill permissions
 - Shell-aware program and subcommand grants
 
-## Models and context
+## Models and Context
 
 - OpenAI-compatible APIs
 - Anthropic Messages API
@@ -41,18 +52,17 @@ For day-to-day usage, start with the [user guide](Home).
 - Automatic context compaction
 - Repository, context, token, and cost usage information
 
-## Sessions and interface
+## Sessions and Interface
 
 - Persistent local sessions
 - Syntax highlighting
 - Headless mode
 - Terminal notifications
 
-## What's next
+## What's Next
 
 Planned work, in no particular order:
 
 - Extension system
-- MCP support
 - Background watchdogs that notify the agent when files or processes reach a target state
 - Local monthly usage analytics
