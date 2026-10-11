@@ -96,3 +96,27 @@ That directory is the current list; copy the ones you want to tweak into your
 A blank or missing file falls back to the embedded default, so you can
 override just the fragments you care about. Imza picks up the files the
 next time it starts.
+
+### Sidebar widgets
+
+Every sidebar widget is shown by default. The optional `sidebar` object hides
+individual ones when a flag is `false`; the setting is read once at startup.
+
+```json
+{
+  "sidebar": {
+    "plans": false,
+    "review_comments": true,
+    "tasks": true,
+    "changed_files": true,
+    "context": true,
+    "permissions": true,
+    "update": true
+  }
+}
+```
+
+`plans`, `review_comments`, and `tasks` are always eligible; `changed_files`,
+`context`, and `permissions` appear only in wide layouts. Omitting a key keeps
+that widget visible.
+

@@ -1,5 +1,14 @@
 # Frequently Asked Questions
 
+## About
+
+### Where Does the Name "Imza" Come From?
+
+*Imza* is Turkish for *signature*. It is the engineer's signature as an
+act of accountability: you sign work you have reviewed and understood,
+and stand behind it, even when you did not write every line yourself.
+See [Why Imza](12_Why-Imza).
+
 ## Getting Started
 
 ### Can I Use a Local Model?
