@@ -28,11 +28,12 @@ receives. Permission grants cannot override mode restrictions.
 ## The Plan Document
 
 A plan document is Imza's record of what the work should do. The agent
-writes it as Markdown against a formal structure.
+writes it as Markdown against a formal structure, and keeps it short:
 
 The document belongs to the session, not the transcript, and nothing
-about it is destructive: every revision is kept. All plans and revisions
-are accessible through the sidebar.
+about it is destructive: every revision is kept. You can read any of them,
+along with the build logs described below, from the sidebar's
+**Documents** widget.
 
 On the Plan tab, the document pane sits beside the chat: side by side on
 wide terminals (chat left, roughly half each), alternating full-pane
@@ -60,6 +61,16 @@ frozen in Build mode, the agent cannot revise it there, and if you
 change it back in Plan mode, the next Build turn is told the plan
 changed. Switching modes itself is always free and instant.
 
+### Build Decisions
+
+As it works, the agent keeps a **build log**: a short record of the calls
+it made for you, such as why it chose one library over another or added a
+dependency. Each stretch of building gets its own log, so a session that
+moves back and forth between planning and building reads in order:
+*Initial Plan*, *Build 1*, *Revision 1*, *Build 2*, and so on. The logs
+sit next to the plan revisions in the sidebar's **Documents** widget, ready
+to open whenever you want to see how a decision was reached.
+
 ## The Chat Tab
 
 The chat pane is shared by Plan and Build; the mode only changes which
@@ -72,8 +83,8 @@ document once one exists (see above).
 
 - **Enter** submits. **Esc** cancels autocomplete → cancels the newest
   queued message → interrupts the running turn.
-- Multi-line pastes stay one prompt (bracketed paste); **Alt+Enter**
-  inserts a manual line break.
+- Multi-line pastes stay one prompt (bracketed paste); `Alt+Enter`
+  (`Alt+Shift+Enter` in Windows Terminal) inserts a manual line break.
 - While the agent works, new prompts are **queued** and sent when the
   turn finishes.
 - `Ctrl+Up`/`Ctrl+Down` recall the last 100 submitted prompts (persisted
@@ -161,8 +172,14 @@ the whole set to Plan when you are done.
 **AI Review** asks the active model to review the diff as an invisible
 subagent under prompt/token/time caps; findings arrive structured
 (severity + anchor on a changed line), are de-duplicated, and join the
-same list as manual comments. You can watch its live transcript or cancel
-it while it runs.
+same list as manual comments. You can cancel it while it runs.
+
+**Handoff** asks the model to write the handoff document: what the plan
+called for, how the build carried it out, and why the notable choices were
+made, area by area. Where the build departed from the plan, that is noted
+beside the work it affects. The document is saved with the session
+(regenerating it replaces the previous one) and opens from the sidebar
+Documents list.
 
 **Send to Plan** hands all comments back and the agent writes a
 [revision plan](#the-plan-document) based on your comments. You can annotate
@@ -179,9 +196,9 @@ the context limit with percentage (or raw tokens without known pricing),
 total session cost, running subagents (or `Caching…` during discovery),
 the working directory with Git branch, and the version.
 
-The side panel collects the agent's **todos**, the session's **plans**
-(previous revisions stay readable; clicking one opens it in a viewer),
-**changed files** (linking into review), **review comments**,
-**context** (instruction file, attachments, loaded skills),
+The side panel collects the agent's **todos**, the session's
+**documents** (plan revisions and build logs, in order; click one to open
+it in a viewer), **changed files** (linking into review), **review
+comments**, **context** (instruction file, attachments, loaded skills),
 **permission grants**, and an **update notice**. The narrow layout trims
 it to todos and review comments.

@@ -85,8 +85,8 @@ Imza's built-in prompts can be replaced with your own Markdown files in a
 `prompts` directory inside the platform data directory (see
 [Home](Home#configuration-file-locations)). Each file overrides one prompt
 fragment: the main system prompt, the subagent prompts, title generation,
-history compaction, AI review, the Review → Plan handoff, and the revise-plan
-prompt.
+history compaction, AI review, the handoff document, the Review → Plan
+handoff, and the revise-plan prompt.
 
 Ready-made copies of every default fragment ship in the repository under
 [`misc/prompts/`](https://github.com/umutsevdi/imza/tree/main/misc/prompts).

@@ -9,6 +9,8 @@ For day-to-day usage, start with the [user guide](Home).
 - Interactive diffs
 - Generated and manual review comments
 - Review → Plan handoff
+- Handoff report: a written account of what was planned and how it turned out
+- Viewer export: save any open document under `.imza/` and open it in your editor
 - Structured questions and task tracking
 - Prompt queueing and generation interruption
 - Sidechat

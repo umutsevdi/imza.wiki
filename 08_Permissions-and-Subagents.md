@@ -32,6 +32,8 @@ immediately before execution.
   all descendants** for the session.
 - **Listing and searching** are read-only discovery and allowed for any
   valid target.
+- **Deleting** a file or an empty directory always asks for approval, even
+  inside the trusted roots, and is only available in `Build` mode.
 - Approving a single-file request installs a grant for its **parent
   directory**, so siblings stop asking too.
 - Paths are normalized and symlinks resolved before checks, so lexical
@@ -45,6 +47,9 @@ immediately before execution.
 - Anything not covered (a mutating flag like `git branch -D`, an operand
   like `git remote add`, output redirection, or unrecognized syntax)
   asks.
+- **Deleting commands** (`rm`, `rmdir`, `del`, …) are refused outright, even
+  with a grant. The agent removes files through its own tool instead, so
+  every deletion stays visible and goes through the permission check.
 - Approving a command typically grants that **command/subcommand pair**.
   Later approval of the same program with a different subcommand proposes
   a **whole-program grant**, which covers every subcommand and replaces

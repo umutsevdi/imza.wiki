@@ -51,9 +51,27 @@ Each skill has a policy of **allow**, **ask**, or **deny**:
 | `Ask` | An approval modal appears first (attended runs only). Refusing cancels the load. |
 | `Deny` | Excluded; the model is told it is unavailable. |
 
-Skills without an explicit policy default to **ask**. Policies persist in
-your configuration. Manage them in `/skills`: `↑↓` rows · `←→`/`Space`
-cycle policy · `Enter` save · `Esc` close without saving.
+Skills without an explicit policy default to **ask**. Policies are saved
+to your configuration and apply as soon as you choose them. Manage them in
+`/skills`: `↑↓` rows · `←→` policy · `Space`/`Enter` open the policy list
+and confirm · `DEL` remove the skill from disk (with a confirmation).
+
+### Installing Skills
+
+The second tab of `/skills`, **Search**, browses the
+[skills.sh](https://skills.sh) catalogue. Press `Tab` to switch to it and
+start typing; results appear as you type, each showing where it comes from
+and how many people have installed it. Skills you already have are marked
+`✓ installed`. `Enter` installs the selected skill into
+`<config-dir>/agents/skills/<slug>/`, the location shared with other
+agents, and `DEL` removes it. Newly installed skills show up right away in
+the Manage tab and in `$` autocomplete — no restart needed.
+
+By default, searches and installs go to [skills.sh](https://skills.sh).
+Set `IMZA_SKILLS_URL` to point Imza at your own mirror instead, as long as
+it speaks the same API.
+
+![Skill Installation](images/skills.png)
 
 ## Project Instructions
 
