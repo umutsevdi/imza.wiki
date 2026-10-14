@@ -122,7 +122,11 @@ main agent.
 |---|---|---|
 | **Research** | read-only discovery and code review | Plan |
 | **Builder** | edits code and runs build tasks | Build |
-| **Basic** | small UI tasks such as session titles and AI review | follows the task |
+| **Basic** | one-shot passes: session titles, AI Review, and Handoff | follows the task |
+
+Basic's passes are extraction tasks with self-contained instructions, so they
+always run without reasoning and take a model only, with no
+reasoning-effort setting. Configure it in `/subagents`.
 
 The main agent decides when to delegate; it can launch one to five tasks
 in a single delegation, mixing research and build tasks. Build delegation

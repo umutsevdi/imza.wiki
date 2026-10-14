@@ -32,8 +32,8 @@ writes it as Markdown against a formal structure, and keeps it short:
 
 The document belongs to the session, not the transcript, and nothing
 about it is destructive: every revision is kept. You can read any of them,
-along with the build logs described below, from the sidebar's
-**Documents** widget.
+along with the build notes and handoff reports described below, from the
+sidebar's **Documents** widget.
 
 On the Plan tab, the document pane sits beside the chat: side by side on
 wide terminals (chat left, roughly half each), alternating full-pane
@@ -65,11 +65,17 @@ changed. Switching modes itself is always free and instant.
 
 As it works, the agent keeps a **build log**: a short record of the calls
 it made for you, such as why it chose one library over another or added a
-dependency. Each stretch of building gets its own log, so a session that
-moves back and forth between planning and building reads in order:
-*Initial Plan*, *Build 1*, *Revision 1*, *Build 2*, and so on. The logs
-sit next to the plan revisions in the sidebar's **Documents** widget, ready
-to open whenever you want to see how a decision was reached.
+dependency. Each stretch of building gets its own log.
+
+Every document the agent writes (plan revisions, build logs, and
+[handoff reports](#review)) is kept and listed in the sidebar's
+**Documents** widget, ready to open whenever you want to see how a decision
+was reached. Each kind is numbered on its own: the first plan is *Initial
+Plan*, later ones are *Plan Revision - 1*, *Plan Revision - 2*, and so on,
+and build logs (*Build Notes - 1*, *Build Notes - 2*) and handoff reports
+(*Handoff Report - 1*) count the same way. A session that moves back and
+forth between planning and building therefore reads in order: *Initial Plan*,
+*Build Notes - 1*, *Plan Revision - 1*, *Build Notes - 2*.
 
 ## The Chat Tab
 
@@ -149,8 +155,10 @@ document on Plan, chat and [Sidechat](07_Sidechat) on Build and Review.
 
 Long histories are summarized automatically before a request when prompt
 usage reaches ~80% of the model's context limit. Only the provider-side
-context is replaced. Models without known pricing have no known context limit
-and are never compacted.
+context is replaced. The limit comes from the model's own metadata, so a
+model that reports one is compacted on its real window. A model that reports
+none, such as a local server, is compacted against a conservative default
+window instead, so it still compacts.
 
 ## Review
 
@@ -169,17 +177,21 @@ for whatever is selected.
 Open the editor on a line to add one, edit or delete existing ones, and send
 the whole set to Plan when you are done.
 
-**AI Review** asks the active model to review the diff as an invisible
-subagent under prompt/token/time caps; findings arrive structured
-(severity + anchor on a changed line), are de-duplicated, and join the
-same list as manual comments. You can cancel it while it runs.
+**AI Review** asks the model to review the diff as an invisible subagent.
+It runs on the Basic subagent model (see
+[Subagents](08_Permissions-and-Subagents#subagents)), reads a bounded
+portion of the diff, and always runs without reasoning. Findings arrive
+structured (severity + anchor on a changed line), are de-duplicated, and
+join the same list as manual comments. You can cancel it while it runs.
 
 **Handoff** asks the model to write the handoff document: what the plan
 called for, how the build carried it out, and why the notable choices were
 made, area by area. Where the build departed from the plan, that is noted
-beside the work it affects. The document is saved with the session
-(regenerating it replaces the previous one) and opens from the sidebar
-Documents list.
+beside the work it affects. It runs on the same Basic subagent model as AI
+Review and, like it, without reasoning. Each run writes a new report
+instead of replacing the last, so a session with several build stints keeps
+one report each; the newest appears in the sidebar Documents list as
+*Handoff Report - N*.
 
 **Send to Plan** hands all comments back and the agent writes a
 [revision plan](#the-plan-document) based on your comments. You can annotate
@@ -192,13 +204,13 @@ Review is a view over the repository; it never commits or changes files.
 
 The status line shows, left to right: the mode chip (` PLAN `/` BUILD `/`
 REVIEW `), the active model and reasoning effort, prompt tokens against
-the context limit with percentage (or raw tokens without known pricing),
-total session cost, running subagents (or `Caching…` during discovery),
-the working directory with Git branch, and the version.
+the context limit with percentage (or raw tokens when the model's context
+window is unknown), total session cost, running subagents (or `Caching…`
+during discovery), the working directory with Git branch, and the version.
 
 The side panel collects the agent's **todos**, the session's
-**documents** (plan revisions and build logs, in order; click one to open
-it in a viewer), **changed files** (linking into review), **review
-comments**, **context** (instruction file, attachments, loaded skills),
-**permission grants**, and an **update notice**. The narrow layout trims
-it to todos and review comments.
+**documents** (plan revisions, build logs, and handoff reports, in order;
+click one to open it in a viewer), **changed files** (linking into review),
+**review comments**, **context** (instruction file, attachments, loaded
+skills), **permission grants**, and an **update notice**. The narrow layout
+trims it to todos and review comments.

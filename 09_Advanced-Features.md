@@ -4,9 +4,11 @@ This page covers workflows and configuration that go beyond the default setup.
 
 ## Configuring Subagent Models
 
-`/subagents` opens the role editor. Each role can take its own reasoning
-effort and model; a role without an explicit model falls back to the main
-selection. The footer shows the keys for the focused control.
+`/subagents` opens the role editor. Builder and Research take their own
+reasoning effort and model; a role without an explicit model falls back to
+the main selection. Basic covers the one-shot passes (session titles, AI
+Review, and Handoff), which always run without reasoning, so it takes a model
+only. The footer shows the keys for the focused control.
 
 ## Headless Mode
 
@@ -105,7 +107,7 @@ individual ones when a flag is `false`; the setting is read once at startup.
 ```json
 {
   "sidebar": {
-    "plans": false,
+    "documents": false,
     "review_comments": true,
     "tasks": true,
     "changed_files": true,
@@ -116,7 +118,8 @@ individual ones when a flag is `false`; the setting is read once at startup.
 }
 ```
 
-`plans`, `review_comments`, and `tasks` are always eligible; `changed_files`,
-`context`, and `permissions` appear only in wide layouts. Omitting a key keeps
-that widget visible.
+`documents`, `review_comments`, and `tasks` are always eligible;
+`changed_files`, `context`, and `permissions` appear only in wide layouts.
+Omitting a key keeps that widget visible. Older configs that used `plans` for
+the documents widget still load.
 

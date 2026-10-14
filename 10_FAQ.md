@@ -30,9 +30,10 @@ carries out. Permission grants never override mode restrictions.
 
 ### Where Do I Find My Previous Plans?
 
-Every plan revision is kept for the session. The side panel's **Plans**
-widget lists them (the current revision is marked live); clicking a row
-opens that revision in a viewer. See
+Every plan revision is kept for the session, along with the build logs and
+handoff reports written during it. The side panel's **Documents** widget
+lists them all in session order (the newest is marked live); clicking a row
+opens it in a viewer. See
 [The plan document](03_Workflow#the-plan-document).
 
 ### Why Is the Review Tab Missing?
@@ -64,10 +65,11 @@ Finish or interrupt the running turn (`Esc`) first.
 
 ### The Status Line Shows No Cost / No Percentage for My Model
 
-Cost and context-percentage need known pricing (and a known context
-limit) for the model. Custom/local models without a catalog entry show
-raw token counts instead. Missing pricing also disables automatic
-context compaction, since the trigger needs a known context limit.
+Cost needs known pricing for the model, and the context percentage needs a
+known context window. A custom or local model that reports neither shows raw
+token counts instead of a percentage and no cost. Compaction still runs for
+it: with no reported window it falls back to a conservative default, so a
+long conversation is still summarized.
 
 ### A Provider Request Failed with a Rate Limit
 
