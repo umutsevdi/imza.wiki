@@ -4,8 +4,7 @@
 
 The recommended way to install Imza is a pre-built binary from the
 [releases page](https://github.com/umutsevdi/imza/releases/latest). Artifacts
-are named `imza-<version>-<os>-<arch>.<ext>` and ship as native packages:
-`.deb` and `.rpm` on Linux, `.pkg` on macOS, and `.exe` on Windows.
+are named `imza-<version>-<os>-<arch>.<ext>` and ship as native packages.
 
 - **Debian/Ubuntu**: `sudo apt install ./imza-<version>-linux-x64.deb`
 - **Fedora/RHEL**: `sudo dnf install ./imza-<version>-linux-x64.rpm`
@@ -84,5 +83,4 @@ imza --update
 This detects your OS and package manager, downloads the matching native
 installer, and launches it.
 
-`imza --version` prints the version; `imza --help` lists every
-command-line option.
+`imza --help` lists every command-line option.

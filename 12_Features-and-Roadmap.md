@@ -66,5 +66,4 @@ For day-to-day usage, start with the [user guide](Home).
 Planned work, in no particular order:
 
 - Extension system
-- Background watchdogs that notify the agent when files or processes reach a target state
 - Local monthly usage analytics

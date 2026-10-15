@@ -1,14 +1,5 @@
 # Frequently Asked Questions
 
-## About
-
-### Where Does the Name "Imza" Come From?
-
-*Imza* is Turkish for *signature*. It is the engineer's signature as an
-act of accountability: you sign work you have reviewed and understood,
-and stand behind it, even when you did not write every line yourself.
-See [Why Imza](12_Why-Imza).
-
 ## Getting Started
 
 ### Can I Use a Local Model?
@@ -23,7 +14,7 @@ API key if yours doesn't require one. Imza strips a trailing
 ### What Is the Difference Between Plan and Build?
 
 Plan offers the model no mutation tools: it can only read, search, ask,
-and delegate research. What it can do is produce a
+and delegate research. It produces a
 [plan document](03_Workflow#the-plan-document), the contract the
 following Build turn (editing, writing, shell, todos, build subagents)
 carries out. Permission grants never override mode restrictions.
@@ -85,7 +76,7 @@ Grants are scoped to the current chat session and working directory; they
 are cleared when you switch sessions, change directory, or exit. Also,
 some shell constructs (output redirection, dynamic syntax) can never
 produce reusable grants and ask every time. See
-[Permissions](08_Permissions-and-Subagents).
+[Permissions](04_Permissions).
 
 ### Can a Directory Grant Make Plan Mode Edit Files?
 
@@ -96,7 +87,7 @@ grants cannot re-enable a mode-restricted tool.
 
 Pre-install grants with `--allow-dir` / `--allow-cmd`, and optionally use
 `--skip-permissions` to auto-accept remaining ask-decisions for that run.
-See [Advanced Features](09_Advanced-Features#headless-mode).
+See [Headless mode](09_Headless-Mode).
 
 ## Skills and Instructions
 
@@ -135,3 +126,12 @@ on their own. See [Installation](01_Installation).
 
 Please [open an issue](https://github.com/umutsevdi/imza/issues) for anything
 new.
+
+## About
+
+### Where Does the Name "Imza" Come From?
+
+*Imza* is Turkish for *signature*. It is the engineer's signature as an
+act of accountability: you sign work you have reviewed and understood,
+and stand behind it, even when you did not write every line yourself.
+See [Why Imza](13_Why-Imza).

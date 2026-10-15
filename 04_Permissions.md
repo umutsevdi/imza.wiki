@@ -1,4 +1,4 @@
-# Permissions and Subagents
+# Permissions
 
 ## The Permission Model
 
@@ -36,6 +36,11 @@ immediately before execution.
   inside the trusted roots, and is only available in `Build` mode.
 - Approving a single-file request installs a grant for its **parent
   directory**, so siblings stop asking too.
+- Loading a skill makes its own folder readable for the session, so the
+  skill's scripts do not need a second approval. Writes there follow the
+  rules above.
+- Connecting an MCP server asks every time; there is no session-wide MCP
+  approval.
 - Paths are normalized and symlinks resolved before checks, so lexical
   bypasses (`link/../../../etc/passwd`) do not sneak through.
 
@@ -63,8 +68,8 @@ immediately before execution.
 ### Persistent Grants
 
 Grants you approve during a session are forgotten when it ends. To approve
-the same things on every run, list them in your configuration — open it
-with `imza --config` and add an `allow` section:
+the same things on every run, open the configuration with `imza --config`
+and add an `allow` section:
 
 ```json
 {
@@ -86,9 +91,10 @@ with `imza --config` and add an `allow` section:
   as approving them one by one eventually would.
 
 These grants are loaded at startup alongside `--allow-dir` and
-`--allow-cmd`. They still only authorize what they name: everything else is
-evaluated exactly as before, and Plan mode, disabled tools, and malformed
-requests are unaffected.
+`--allow-cmd`; they authorize exactly what they name.
+
+See [Configuration](10_Configuration#permission-grants) for the exact keys,
+including what happens to a directory entry that no longer exists.
 
 ### Grant Lifetime
 
@@ -104,47 +110,5 @@ Active grants are visible in the
 process only**, without storing grants. Hard restrictions (disabled
 tools, Plan mode, malformed requests) still apply. Headless runs have no
 approval frontend at all. See
-[Advanced Features](09_Advanced-Features#headless-mode) for
+[Headless mode](09_Headless-Mode#grant-only-what-the-task-needs) for
 pre-installing grants.
-
-## Subagents
-
-Imza can delegate work to concurrent sub-agents. Subagents have their own
-session and transcript, run inside the same working directory, and share
-your permission grants, operating under the same boundaries as the
-main agent.
-
-![Subagent run view](images/subagents.png)
-
-### Role Types
-
-| Role | Used for | Mode |
-|---|---|---|
-| **Research** | read-only discovery and code review | Plan |
-| **Builder** | edits code and runs build tasks | Build |
-| **Basic** | one-shot passes: session titles, AI Review, and Handoff | follows the task |
-
-Basic's passes are extraction tasks with self-contained instructions, so they
-always run without reasoning and take a model only, with no
-reasoning-effort setting. Configure it in `/subagents`.
-
-The main agent decides when to delegate; it can launch one to five tasks
-in a single delegation, mixing research and build tasks. Build delegation
-is only allowed from a Build parent, and subagents cannot delegate further
-or manage todos themselves.
-
-### What You See
-
-- Delegated tasks appear in the conversation with **running**,
-  **completed**, or **failed** state.
-- A subagent's Markdown transcript can be opened from its tool call in the
-  chat **even while it is still running**.
-- Completion reports are collected into the parent tool result, so the
-  main agent summarizes them for you.
-- Subagent approvals surface through the same modal queue as yours,
-  labeled with the child agent's name.
-- The [status line](03_Workflow#status-line-and-side-panel) shows how
-  many agents are running.
-
-Cancellation is cooperative: interrupting the turn stops subagents at
-safe boundaries.

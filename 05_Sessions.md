@@ -1,7 +1,7 @@
 # Sessions
 
-Every conversation is a session. Sessions persist automatically and can be
-restored later, including their mode, todos, title, and workspace.
+Every conversation is a session; sessions persist automatically and can be
+restored later.
 
 ## What Is Saved
 
@@ -34,16 +34,16 @@ imza --session <id>          # open a session by ID
 imza --session rm <id>       # delete a session
 ```
 
-The listing shows session ID, save time, and title. Restoring switches to
-the session's saved working directory unless you pass a directory
-argument. `--session <id>` combines freely with the headless flags.
+Restoring switches to the session's saved working directory unless you
+pass a directory argument. `--session <id>` combines freely with the
+headless flags.
 
-See [Advanced Features](09_Advanced-Features#headless-mode).
+See [Headless mode](09_Headless-Mode).
 
 ## Storage
 
 Sessions live in the platform data directory (see
-[Home](Home#configuration-file-locations)) behind a cross-process file
+[Configuration](10_Configuration#the-data-directory)) behind a cross-process file
 lock, so concurrent Imza instances cannot corrupt each other's data. A
 background-loaded session index keeps listings fast. Only meaningful
 unsaved sessions are written.

@@ -3,12 +3,12 @@
 Imza's behavior is shaped by Markdown you control: per-task **skills**
 (`$name`) and a project-wide **instruction file**.
 
+![Manage Skills](images/skills-manage.png)
+
 ## Skills
 
-Skills are reusable instruction bundles.
-
-Skills are discovered during workspace scanning from `SKILL.md` files,
-each inside its own named directory:
+Skills are reusable instruction bundles, discovered during workspace
+scanning from `SKILL.md` files, each inside its own named directory:
 
 ```
 <parent>/<skill-name>/SKILL.md
@@ -32,14 +32,15 @@ wins.
 
 Two paths, same behavior:
 
-- **You mention it**: type `$name` in the prompt (autocomplete on `$`)
-  see [the workflow page](03_Workflow).
+- **You mention it**: type `$name` in the prompt (autocomplete on `$`;
+  see [the workflow page](03_Workflow)).
 - **The model requests it** through its `skill` tool, optionally with an
   explicit `project` or `global` scope.
 
 Activation loads the instruction text and appends it to the system prompt
-of subsequent turns for the session. Loaded skills clear when you start a
-new session or load a different one.
+of subsequent turns for the session. The skill's own folder becomes
+readable too, so its scripts and reference files stop asking; writing
+there still follows the ordinary rules.
 
 ### Policies
 
@@ -52,20 +53,25 @@ Each skill has a policy of **allow**, **ask**, or **deny**:
 | `Deny` | Excluded; the model is told it is unavailable. |
 
 Skills without an explicit policy default to **ask**. Policies are saved
-to your configuration and apply as soon as you choose them. Manage them in
-`/skills`: `↑↓` rows · `←→` policy · `Space`/`Enter` open the policy list
-and confirm · `DEL` remove the skill from disk (with a confirmation).
+to the `skills` section of your configuration and apply as soon as you choose
+them. Manage them in `/skills`: `↑↓` rows · `←→` policy · `Space`/`Enter` open
+the policy list and confirm · `DEL` remove the skill from disk (with a
+confirmation).
+
+The section separates `global` policies from `projects` policies keyed by project
+root path, so a policy set in one repository does not follow you to another.
+See [Configuration](10_Configuration#skill-policies) for the shape.
 
 ### Installing Skills
 
 The second tab of `/skills`, **Search**, browses the
-[skills.sh](https://skills.sh) catalogue. Press `Tab` to switch to it and
-start typing; results appear as you type, each showing where it comes from
+[skills.sh](https://skills.sh) catalogue. Press `Tab` to switch to it;
+results appear as you type, each showing where it comes from
 and how many people have installed it. Skills you already have are marked
 `✓ installed`. `Enter` installs the selected skill into
 `<config-dir>/agents/skills/<slug>/`, the location shared with other
 agents, and `DEL` removes it. Newly installed skills show up right away in
-the Manage tab and in `$` autocomplete — no restart needed.
+the Manage tab and in `$` autocomplete, with no restart needed.
 
 By default, searches and installs go to [skills.sh](https://skills.sh).
 Set `IMZA_SKILLS_URL` to point Imza at your own mirror instead, as long as
@@ -105,8 +111,9 @@ to the repository). Open the configuration with `imza --config` and add an
 }
 ```
 
-Paths are resolved relative to the project root — or the working directory
-when there is no project root — and absolute paths are used as given. Each
-file is appended in the order listed, under the same size cap as
+Paths are resolved relative to the project root (or the working directory
+when there is no project root), and absolute paths are used as given. Each
+file is appended in the order listed, under the same 32 KiB cap as
 `AGENTS.md`. Files that do not exist are skipped, so one list can be
-shared across machines.
+shared across machines. See
+[Configuration](10_Configuration#instruction-files) for the key.
