@@ -121,7 +121,9 @@ Replies stream as Markdown with syntax highlighting.
 - **Reasoning** gets its own collapsible row.
 - **Tool calls** render as compact per-tool views. Click one to open its full
 output in a viewer; nothing opens automatically.
-- Editing tools include a structured diff view.
+- Editing tools include a structured diff view. A file the run created,
+deleted, or moved shows up as such instead of as an unlabeled empty
+side, so a deletion reads as a deletion and a new file as a new file.
 - Session errors and rate-limit retry countdowns appear inline.
 
 ### Approvals and Questions

@@ -17,6 +17,11 @@ runs one Build-mode turn subject to permissions. Final assistant content
 goes to **stdout**, diagnostics to **stderr**, and update banners are
 suppressed.
 
+When stdout is a terminal, the answer is printed as formatted Markdown that
+fits your terminal width, and `--update` shows a live progress display. When
+stdout is a pipe or a file, both fall back to plain text, so scripts and log
+capture see the answer unchanged.
+
 ## Grant Only What the Task Needs
 
 Because no one is present to approve requests, unresolved approvals are

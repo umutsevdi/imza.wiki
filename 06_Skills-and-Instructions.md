@@ -62,6 +62,12 @@ The section separates `global` policies from `projects` policies keyed by projec
 root path, so a policy set in one repository does not follow you to another.
 See [Configuration](10_Configuration#skill-policies) for the shape.
 
+### Bundled Skills
+
+Imza ships its own user manual as a bundled skill, `imza-docs`, so the
+agent can answer questions about Imza itself. Bundled skills are part of
+the application, not your configuration:
+
 ### Installing Skills
 
 The second tab of `/skills`, **Search**, browses the

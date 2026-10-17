@@ -64,6 +64,15 @@ immediately before execution.
   atomically.
 - Output redirection and dynamically composed commands can never produce
   reusable grants; they ask on every execution.
+- **Wrapping a command does not change its verdict.** Wrappers like
+  `env`, `sudo`, `nice`, and `xargs` are peeled off and the program they
+  invoke is classified, so `env FOO=x ls` is still accepted. Shell
+  launchers (`sh`/`bash`/`zsh -c`, `cmd /c`, `powershell -c`) have their
+  code re-analyzed, so `bash -c 'ls | grep x'` is still two commands and
+  `bash -c 'rm -rf x'` is still a deletion. A launcher whose code cannot
+  be read (an interpreter like `python -c`, or `bash script.sh`) asks
+  every time and never earns a grant, because a grant naming it would
+  authorize every command it can run.
 
 ### Persistent Grants
 
@@ -104,7 +113,7 @@ directory, or exit.
 Active grants are visible in the
 [side panel](03_Workflow#status-line-and-side-panel).
 
-### `--skip-permissions` and Unattended Runs
+### Skipping Approvals
 
 `--skip-permissions` automatically accepts ask-decisions **for this
 process only**, without storing grants. Hard restrictions (disabled
@@ -112,3 +121,8 @@ tools, Plan mode, malformed requests) still apply. Headless runs have no
 approval frontend at all. See
 [Headless mode](09_Headless-Mode#grant-only-what-the-task-needs) for
 pre-installing grants.
+
+`/auto` flips the same switch while the app is running: `/auto` toggles
+it, `/auto on` and `/auto off` set it explicitly. While approvals are
+skipped, the input box shows an `auto` badge so the state is visible
+without opening the side panel.

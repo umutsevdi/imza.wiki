@@ -198,6 +198,9 @@ A project entry overrides the global entry for the same skill name. Keys in
 written on one machine needs the same path to apply on another. Unknown skill
 names are harmless: the entry waits until a skill with that name appears.
 
+Bundled skills, such as the `imza-docs` manual, ignore this section: they
+are always allowed and never removable. A policy naming one has no effect.
+
 See [Skills and instructions](06_Skills-and-Instructions#policies).
 
 ## MCP servers
@@ -306,7 +309,7 @@ an edit takes effect on the next launch.
 | `review_comments` | boolean | `true` | Comments anchored in the review diff. |
 | `tasks` | boolean | `true` | The agent's task list. Appears only when there are items. |
 | `changed_files` | boolean | `true` | Files changed in the working tree. Wide layouts, and only with a Git repository that has changes. |
-| `context` | boolean | `true` | Instruction file, attachments, skill counts, connected MCP servers. Wide layouts only. |
+| `context` | boolean | `true` | Instruction file, attachments, loaded skill names, connected MCP servers. Wide layouts only. |
 | `permissions` | boolean | `true` | Active session grants. Wide layouts, and only when a grant changes the defaults. |
 | `update` | boolean | `true` | The update-available notice. Appears when a newer release was found. |
 

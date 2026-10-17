@@ -24,9 +24,11 @@ For day-to-day usage, start with the [user guide](Home).
 - Configurable subagents
 - Web search and page fetching
 - Skills and project instructions
+- Bundled `imza-docs` skill: the agent answers questions about Imza itself
 - `@file` file attachments
 - `$skill` skill mentions
 - Image and multimodal prompt attachments
+- `imza.fs.copy` / `imza.fs.move` file transfers through the permission gate
 
 ## MCP Servers
 
@@ -44,6 +46,7 @@ For day-to-day usage, start with the [user guide](Home).
 - Tool approval flows
 - Scoped filesystem and skill permissions
 - Shell-aware program and subcommand grants
+- `/auto`: turn approval prompts on or off mid-session
 
 ## Models and Context
 
