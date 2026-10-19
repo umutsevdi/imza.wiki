@@ -22,6 +22,8 @@ credentials and preferences live in configuration, not in sessions.
 - `/sessions` opens the session manager: `↑↓` choose, `Enter` load, `DEL`
   delete (with confirmation), `Esc` close.
 - `/new` saves the current session and starts a fresh one.
+- `/cd <path>` switches the working directory mid-session; see
+  [Workflow](03_Workflow#prompt-syntax-and-autocomplete).
 - Loading is refused while the current session still has pending work. Finish or interrupt first.
 - Loading a session switches to its saved working directory; a workspace
   path that no longer exists falls back to the current directory.

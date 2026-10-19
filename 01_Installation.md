@@ -6,18 +6,20 @@ The recommended way to install Imza is a pre-built binary from the
 [releases page](https://github.com/umutsevdi/imza/releases/latest). Artifacts
 are named `imza-<version>-<os>-<arch>.<ext>` and ship as native packages.
 
+- **macOS (Apple Silicon)**: `brew install umutsevdi/imza/imza`, or
+  download the `.pkg`. Downloaded packages are unsigned; right-click →
+  **Open** on first launch to bypass Gatekeeper.
 - **Debian/Ubuntu**: `sudo apt install ./imza-<version>-linux-x64.deb`
 - **Fedora/RHEL**: `sudo dnf install ./imza-<version>-linux-x64.rpm`
-- **macOS**: downloaded packages are unsigned; right-click → **Open** on
-  first launch to bypass Gatekeeper.
 - **Windows**: run the installer.
 
 ![Windows Installer](images/installer.png)
 
 ## Building From Source
 
-Requires a C++23 compiler, CMake 3.31 or newer, Python 3.10 or newer, and
-libcurl.
+Requires a C++23 compiler, CMake 3.31 or newer, Python 3.10 or newer,
+libcurl. On Linux additionally requires libsecret development headers
+(`libsecret-1-dev` on Debian/Ubuntu, `libsecret-devel` on Fedora/RHEL).
 
 ```sh
 git clone https://github.com/umutsevdi/imza

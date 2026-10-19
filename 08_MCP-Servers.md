@@ -78,10 +78,10 @@ open by hand. The link's `127.0.0.1` callback port must still reach the
 machine running Imza (an SSH port forward of that port does it), so
 headless setups may prefer a `(key)` service instead.
 
-Tokens live in your local configuration file, alongside your model API keys.
-When an access token expires Imza renews it in the background; if renewal
-fails the row shows that sign-in is needed again; press **Sign in** to
-redo it.
+Tokens live in your local configuration file under the server's `oauth`
+object. Unlike model API keys, they are not moved to the OS keychain. When an
+access token expires Imza renews it in the background; if renewal fails the
+row shows that sign-in is needed again; press **Sign in** to redo it.
 
 ## How the Agent Uses Servers
 

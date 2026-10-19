@@ -62,7 +62,8 @@ For day-to-day usage, start with the [user guide](Home).
 - Persistent local sessions
 - Syntax highlighting
 - Headless mode
-- Terminal notifications
+- Notification overlay for background activity and errors
+- Terminal notifications (OSC 9 / bell)
 
 ## What's Next
 

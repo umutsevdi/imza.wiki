@@ -124,7 +124,16 @@ output in a viewer; nothing opens automatically.
 - Editing tools include a structured diff view. A file the run created,
 deleted, or moved shows up as such instead of as an unlabeled empty
 side, so a deletion reads as a deletion and a new file as a new file.
-- Session errors and rate-limit retry countdowns appear inline.
+- Rate-limit retry countdowns appear inline.
+
+### Notifications
+
+Background activity and errors surface in a small overlay in the bottom-right
+corner: copying a selection, MCP reconnects and token renewals, background
+compaction, session errors, and the notice that a new version is available.
+Every notice clears itself after a short while (errors stay a little longer);
+click a card or press `Esc` to dismiss one early. `Esc` only dismisses a notice
+while the session is idle, so it still interrupts a running turn.
 
 ### Approvals and Questions
 
@@ -145,7 +154,8 @@ time.
 
 `Esc` during a turn requests a cooperative interrupt; workers stop at safe
 boundaries. When the session goes idle (or a modal needs attention) Imza
-emits a terminal notification (OSC 9, falling back to BEL).
+emits a terminal notification (OSC 9, falling back to BEL) so you notice
+when you are looking at another window.
 
 `Ctrl+S` switches between the panes of the active tab: chat and plan
 document on Plan, chat and the [Sidechat](#sidechat) on Build and Review.

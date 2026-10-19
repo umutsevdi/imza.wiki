@@ -15,7 +15,7 @@ main agent.
 | **Builder** | edits code and runs build tasks | Build |
 | **Basic** | one-shot passes: session titles, AI Review, and Handoff | follows the task |
 
-The main agent decides when to delegate; it can launch one to five tasks
+The main agent decides when to delegate; it can launch one to eight tasks
 in a single delegation, mixing research and build tasks. Build delegation
 is only allowed from a Build parent, and subagents cannot delegate further
 or manage todos themselves.

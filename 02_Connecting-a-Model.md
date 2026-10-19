@@ -8,6 +8,13 @@ external tool servers instead, see [MCP servers](08_MCP-Servers).
 
 ![Connections modal](images/connections.png)
 
+> API keys are kept in your OS keychain, not in `config.json`. On a machine
+> with no keychain service, Imza keeps them in `config.json` for that run and
+> warns you at startup. To choose that storage deliberately and silence the
+> warning, set `preferences.credentials` to `plaintext`. See
+> [Credentials](10_Configuration#credentials).
+
+
 ## Adding an API-Key Provider
 
 In the **Add Provider** section:

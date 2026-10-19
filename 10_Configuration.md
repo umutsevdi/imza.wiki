@@ -1,11 +1,11 @@
 # Configuration
 
-Everything Imza remembers between runs lives in one JSON file, `config.json`.
-The primary way to set it is Imza's own dialogs: they write this file for
-you, and their workflows are documented on the feature pages. This page is
-the reference for the file itself: what each key means, its default, and
-what Imza does with it, for the times you edit it by hand, share it between
-machines, or script a setup.
+Imza's settings live in one JSON file, `config.json`. API keys normally do
+not: they are kept in the OS keychain (see [Credentials](#credentials)).
+Imza's own dialogs write the file for you, and their workflows are documented
+on the feature pages. This page is the reference for the file itself: what
+each key means, its default, and what Imza does with it, for the times you
+edit it by hand, share it between machines, or script a setup.
 
 ## Where the file is
 
@@ -60,9 +60,11 @@ Other files sit beside `config.json` in the platform data directory:
   instance do not overwrite each other: each write takes an exclusive lock,
   re-reads the file, applies its change, and replaces the file only when
   something changed.
-- **Credentials are plain text.** API keys, refresh tokens and MCP tokens sit in
-  this file unencrypted, with no OS keychain involved. Restrict the file
-  permissions if other accounts can read your home directory.
+- **Provider credentials live in your OS keychain.** API keys and
+  subscription tokens are not written to this file. See
+  [Credentials](#credentials).
+- **Files are owner-only.** On Linux and macOS Imza writes its files with
+  mode `0600` and creates the data directory with `0700`.
 - **Saved files stay minimal.** Imza omits keys that hold their default value,
   so a value you set can disappear from the file once it matches the default.
 
@@ -78,11 +80,52 @@ Most sections are managed by a dialog; the rest are edited by hand.
 | `skills.global`, `skills.projects` | `/skills` | [Skills and instructions](06_Skills-and-Instructions#policies) |
 | `mcp_servers` | `/mcp` | [MCP servers](08_MCP-Servers) |
 | `allow` | by hand (`--allow-dir` / `--allow-cmd` for one run) | [Permissions](04_Permissions#persistent-grants) |
+| `preferences` | by hand | this page |
 | `sidebar`, `instructions`, prompt overrides | by hand | this page |
 
 Approving a request in a modal grants it for the session in memory only;
 it never writes the file. To make an approval permanent, add it to `allow`
 yourself. See [Permission grants](#permission-grants).
+
+## Credentials
+
+API keys and subscription tokens are not stored in `config.json`. They live in
+your operating system's keychain: Secret Service on Linux, Keychain on macOS,
+Credential Manager on Windows. Use `preferences.credentials` to change that:
+
+```json
+{ "preferences": { "credentials": "os" } }
+```
+
+| Value | Meaning |
+|---|---|
+| `os` | Default. Secrets go to the keychain and are left out of this file. |
+| `plaintext` | Keep secrets in this file instead. |
+
+Any other value is a configuration error.
+
+### When no keychain is available
+
+Containers, CI runners, and SSH logins without a desktop session have no
+keychain. Imza still starts: it keeps secrets in this file for that run and
+warns you at startup.
+
+The warning repeats on every start until a keychain appears, because Imza
+never changes your setting on its own. Installing a keyring later therefore
+needs no action: the next start finds it and moves the secrets out of the file.
+On a machine that will never have one, set `"plaintext"` yourself to choose
+that storage and stop the warning.
+
+### Moving existing keys
+
+A `config.json` that still contains `api_key` or `refresh_token` is migrated
+on the first start that finds a keychain. The values move into it and the file
+is rewritten without them. The keychain wins, so a hand-edited plaintext key
+never overrides a stored one. The same happens when you switch from
+`plaintext` back to `os`.
+
+MCP tokens are not covered by this section. They stay in `mcp_servers`, under
+`bearer_token` and `oauth`.
 
 ## Provider connections
 
@@ -93,23 +136,26 @@ config between machines, or script a setup.
 ```json
 {
   "providers": [
-    { "id": "openai", "api_key": "sk-..." },
+    { "id": "openai" },
     { "id": "custom", "label": "my ollama",
       "endpoint": "http://localhost:11434/v1" },
-    { "id": "anthropic", "api_key": "sk-ant-...",
+    { "id": "anthropic",
       "dialects": { "claude-opus-4-1": "anthropic" } }
   ]
 }
 ```
+
+The entries have no `api_key`: that field is written only in `plaintext`
+mode.
 
 | Key | Type | Default | Meaning |
 |---|---|---|---|
 | `id` | string | required | Provider identity, taken from the built-in catalog, or `custom` for your own endpoint. Empty is a configuration error. |
 | `label` | string | none | Distinguishes several connections that share an `id`, for example two Ollama servers. Cannot contain `/`. |
 | `endpoint` | string | catalog default | Base URL of a custom endpoint. A trailing `/chat/completions` is stripped. Leave it out for hosted providers. |
-| `api_key` | string | none | Key sent with each request. Omit it for endpoints that need none. |
+| `api_key` | string | none | Key sent with each request. Omit it for endpoints that need none. Normally in the keychain; written here only in `plaintext` mode. |
 | `dialects` | object | none | Per-model wire protocol override: model id to `openai`, `openai-responses` or `anthropic`. Use it when a server deviates from what Imza infers for that model. |
-| `refresh_token` | string | none | Subscription sign-in credential. Imza writes it. |
+| `refresh_token` | string | none | Subscription sign-in credential. Imza writes it, normally to the keychain; written here only in `plaintext` mode. |
 | `expires_at` | integer | `0` | When that credential expires, in Unix seconds. Imza writes it. |
 | `account_id` | string | none | Subscription account identifier. Imza writes it. |
 
@@ -311,7 +357,6 @@ an edit takes effect on the next launch.
 | `changed_files` | boolean | `true` | Files changed in the working tree. Wide layouts, and only with a Git repository that has changes. |
 | `context` | boolean | `true` | Instruction file, attachments, loaded skill names, connected MCP servers. Wide layouts only. |
 | `permissions` | boolean | `true` | Active session grants. Wide layouts, and only when a grant changes the defaults. |
-| `update` | boolean | `true` | The update-available notice. Appears when a newer release was found. |
 
 Omitting a key keeps that widget visible, and Imza writes only the keys that
 differ from `true`. These flags gate visibility; a widget with nothing to show
@@ -343,7 +388,7 @@ Imza's built-in prompts can be replaced with your own Markdown files in a
 `prompts` directory inside the data directory (see
 [Where the file is](#where-the-file-is)). Each file overrides one prompt
 fragment: the main system prompt, the subagent prompts, title generation,
-history compaction, AI review, the handoff document, the Review → Plan
+history compaction, AI review, the handoff document, the Review to Plan
 handoff, and the revise-plan prompt.
 
 Ready-made copies of every default fragment ship in the repository under
@@ -361,6 +406,10 @@ Older files can still contain these. Imza reads them and rewrites them in the
 current spelling on the next save, so prefer the modern key when you edit by
 hand.
 
+A file written by an older version also has `api_key` and `refresh_token`
+inside `providers`. Imza moves them into the keychain; see
+[Credentials](#credentials).
+
 | Old key | Replacement |
 |---|---|
 | `providers[].provider_id` | `providers[].id`, used only when `id` is absent |
@@ -372,8 +421,9 @@ hand.
 ```json
 {
   "$schema": "https://imza.run/config.schema.json",
+  "preferences": { "credentials": "os" },
   "providers": [
-    { "id": "openai", "api_key": "sk-..." },
+    { "id": "openai" },
     { "id": "custom", "label": "ollama", "endpoint": "http://localhost:11434/v1" }
   ],
   "models": {
