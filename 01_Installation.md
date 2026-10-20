@@ -2,16 +2,20 @@
 
 ## Getting a Binary
 
-The recommended way to install Imza is a pre-built binary from the
-[releases page](https://github.com/umutsevdi/imza/releases/latest). Artifacts
-are named `imza-<version>-<os>-<arch>.<ext>` and ship as native packages.
+Every platform installer is one click away on the
+[download section](https://imza.run/#get-started); all artifacts are also
+listed on the [releases page](https://github.com/umutsevdi/imza/releases/latest).
+Packages follow the `imza-<version>-<os>-<arch>.<ext>` format.
 
-- **macOS (Apple Silicon)**: `brew install umutsevdi/imza/imza`, or
-  download the `.pkg`. Downloaded packages are unsigned; right-click →
-  **Open** on first launch to bypass Gatekeeper.
-- **Debian/Ubuntu**: `sudo apt install ./imza-<version>-linux-x64.deb`
-- **Fedora/RHEL**: `sudo dnf install ./imza-<version>-linux-x64.rpm`
-- **Windows**: run the installer.
+If you're a macOS user, you can install `imza` with Homebrew and keep it updated
+with `brew upgrade`:
+
+```sh
+brew install umutsevdi/imza/imza
+```
+
+The downloaded macOS package is unsigned; right-click → **Open** on first
+launch to satisfy Gatekeeper.
 
 ![Windows Installer](images/installer.png)
 
@@ -28,7 +32,6 @@ git submodule update --init --recursive
 cmake -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 cpack --config build/CPackConfig.cmake -G DEB -B build   # Debian/Ubuntu
-sudo apt install build/imza-*.deb
 ```
 
 On Linux the generator is `DEB;RPM`. Build only the one you need as above;
