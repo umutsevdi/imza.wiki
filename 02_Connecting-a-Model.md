@@ -36,8 +36,8 @@ failed, `⟳` fetching), masked key, and model count. Press `DEL` on a row to
 remove it (confirm with `y`); the last remaining connection cannot be
 removed.
 
-Keyboard: `↑↓` navigate · `Enter`/`DEL` remove · `Esc` close · `F5` refresh
-model lists.
+Keyboard: `↑↓` navigate · `Enter`/`DEL` remove · `Esc` close · `Ctrl+R`
+refresh model lists.
 
 ## Subscription Sign-In (ChatGPT Plans)
 

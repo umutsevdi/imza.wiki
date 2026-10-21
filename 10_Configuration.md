@@ -116,6 +116,7 @@ needs no action: the next start finds it and moves the secrets out of the file.
 On a machine that will never have one, set `"plaintext"` yourself to choose
 that storage and stop the warning.
 
+
 ### Moving existing keys
 
 A `config.json` that still contains `api_key` or `refresh_token` is migrated

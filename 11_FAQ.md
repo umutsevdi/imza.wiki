@@ -108,7 +108,7 @@ is refused. Set the skill's policy to *allow* via `/skills` first.
 
 ### The Model List Is Empty or a Connection Shows `✗`
 
-Press `F5` in the model picker to re-fetch. Check the API
+Press `Ctrl+R` in the model picker to re-fetch. Check the API
 key and, for custom endpoints, the base URL and that the server is
 running. Connection status is shown per connection in `/connect`.
 

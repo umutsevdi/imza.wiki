@@ -37,7 +37,7 @@ sidebar's **Documents** widget.
 
 On the Plan tab, the document pane sits beside the chat: side by side on
 wide terminals (chat left, roughly half each), alternating full-pane
-views on narrow ones. `Ctrl+S` or clicking a pane moves focus between
+views on narrow ones. `Ctrl+E` or clicking a pane moves focus between
 them.
 
 ![Plan Document](images/plan-document.png)
@@ -157,7 +157,7 @@ boundaries. When the session goes idle (or a modal needs attention) Imza
 emits a terminal notification (OSC 9, falling back to BEL) so you notice
 when you are looking at another window.
 
-`Ctrl+S` switches between the panes of the active tab: chat and plan
+`Ctrl+E` switches between the panes of the active tab: chat and plan
 document on Plan, chat and the [Sidechat](#sidechat) on Build and Review.
 
 ### Context Compaction
@@ -211,7 +211,7 @@ Review is a view over the repository; it never commits or changes files.
 ## Sidechat
 
 The Build and Review tabs have a second companion pane beside the chat:
-the **Sidechat**, toggled with `Ctrl+S`. Use it for quick side questions
+the **Sidechat**, toggled with `Ctrl+E`. Use it for quick side questions
 (*"what does this error mean?", "find where X is implemented"*) without
 polluting the main conversation or spending its context. On the Plan tab
 the companion pane is the [plan document](#the-plan-document) instead.
@@ -220,7 +220,7 @@ the companion pane is the [plan document](#the-plan-document) instead.
 
 When you send the sidechat's **first prompt**, it imports a bounded
 summary of the main conversation. The snapshot is then **fixed**: later
-main-chat messages are *not* imported. `F5` resets it: its own history and
+main-chat messages are *not* imported. `Ctrl+R` resets it: its own history and
 the imported context are dropped, and the next prompt loads a fresh
 snapshot of the current main conversation.
 
