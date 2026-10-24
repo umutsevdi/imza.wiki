@@ -11,8 +11,9 @@ todos, every revision of the session's
 metadata, the session mode (Plan/Build), the title, and the working
 directory it belongs to.
 
-Runtime-only state is never saved: permission grants, running subagents,
-pending modals, and interrupt state start fresh on restore. Provider
+Runtime-only state is never saved: permission grants, the `/undo` history,
+running subagents, pending modals, and interrupt state start fresh on
+restore. Provider
 credentials and preferences live in configuration, not in sessions.
 
 ## In the TUI

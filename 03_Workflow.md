@@ -115,6 +115,29 @@ content to the prompt; binary, oversized, and duplicate attachments are
 refused. Only attachments your final prompt text still references are
 retained on submit.
 
+### Undoing a Change
+
+`/undo` reverts the last file change the agent made. One press undoes one
+file change, newest first, so a turn that touched three files takes three
+presses to undo all of them. While changes remain, the input line shows
+`/undo (N changes)` with the count.
+
+- A modified file gets its previous content back; a file the agent created is
+  deleted; a file the agent deleted is recreated.
+- The revert is an ordinary write, so it obeys the same permission rules as
+  the agent's own edits: inside the workspace it just happens, outside it
+  asks, and in Plan mode it is refused.
+- If the file changed after the agent wrote it, `/undo` refuses rather than
+  overwriting your work. The step stays available if the file comes back to
+  what the agent left.
+- Shell commands are not reverted. When the turn also ran one, the notice
+  says so.
+- Edits made by build subagents are included, since they run inside the
+  turn that called them.
+- The history is per conversation: `/new`, loading another session, or
+  restarting Imza starts it empty. It is never written to disk, and a
+  saved session does not restore it.
+
 ### Reading the Conversation
 
 Replies stream as Markdown with syntax highlighting.

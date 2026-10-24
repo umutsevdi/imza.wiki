@@ -11,6 +11,7 @@ For day-to-day usage, start with the [user guide](Home).
 - Review → Plan handoff
 - Handoff report: a written account of what was planned and how it turned out
 - Viewer export: save any open document under `.imza/` and open it in your editor
+- `/undo`: revert the last file change, one step per press
 - Structured questions and task tracking
 - Prompt queueing and generation interruption
 - Sidechat
@@ -46,6 +47,7 @@ For day-to-day usage, start with the [user guide](Home).
 - Tool approval flows
 - Scoped filesystem and skill permissions
 - Shell-aware program and subcommand grants
+- `/permissions`: manage the persistent grant list in a dialog
 - `/auto`: turn approval prompts on or off mid-session
 
 ## Models and Context

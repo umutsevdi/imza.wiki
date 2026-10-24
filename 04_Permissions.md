@@ -76,9 +76,22 @@ immediately before execution.
 
 ### Persistent Grants
 
-Grants you approve during a session are forgotten when it ends. To approve
-the same things on every run, open the configuration with `imza --config`
-and add an `allow` section:
+Grants you approve during a session are forgotten when it ends. `/permissions`
+manages the persistent `allow` list, showing the granted directories and
+commands, adding a directory by
+path or a command by its command line, and removing entries. An addition is
+saved to the config and takes effect immediately; a removal is saved and
+takes effect on the next start. The dialog applies the same rules as
+`--allow-cmd`; only inspectable, reusable commands become grants, and
+deletion programs are refused outright. Navigate with `↑↓`, `Enter` adds
+the entry in the form, `DEL` removes the selected row after a confirmation,
+`Tab` switches between directories and commands, and `Esc` closes.
+
+![Permission modal](images/permissions.png)
+
+The dialog edits the same `allow` section of `config.json` that you can
+edit by hand with `imza --config` (see
+[Configuration](10_Configuration#permission-grants)); the two stay in sync:
 
 ```json
 {
@@ -102,8 +115,8 @@ and add an `allow` section:
 These grants are loaded at startup alongside `--allow-dir` and
 `--allow-cmd`; they authorize exactly what they name.
 
-See [Configuration](10_Configuration#permission-grants) for the exact keys,
-including what happens to a directory entry that no longer exists.
+Approving in a session stays in memory; only what `/permissions` saves (or
+what you add under `allow` yourself) persists.
 
 ### Grant Lifetime
 

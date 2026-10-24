@@ -79,13 +79,14 @@ Most sections are managed by a dialog; the rest are edited by hand.
 | `models.builder`, `models.researcher`, `models.basic` | `/subagents` | [Subagents](07_Subagents#configuring-subagent-models) |
 | `skills.global`, `skills.projects` | `/skills` | [Skills and instructions](06_Skills-and-Instructions#policies) |
 | `mcp_servers` | `/mcp` | [MCP servers](08_MCP-Servers) |
-| `allow` | by hand (`--allow-dir` / `--allow-cmd` for one run) | [Permissions](04_Permissions#persistent-grants) |
+| `allow` | `/permissions` (`--allow-dir` / `--allow-cmd` for one run) | [Permissions](04_Permissions#persistent-grants) |
 | `preferences` | by hand | this page |
 | `sidebar`, `instructions`, prompt overrides | by hand | this page |
 
 Approving a request in a modal grants it for the session in memory only;
-it never writes the file. To make an approval permanent, add it to `allow`
-yourself. See [Permission grants](#permission-grants).
+it never writes the file. To make an approval permanent, use the
+`/permissions` dialog, which writes this section for you; editing `allow`
+by hand works too. See [Permission grants](#permission-grants).
 
 ## Credentials
 

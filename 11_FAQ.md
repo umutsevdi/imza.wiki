@@ -27,6 +27,14 @@ lists them all in session order (the newest is marked live); clicking a row
 opens it in a viewer. See
 [The plan document](03_Workflow#the-plan-document).
 
+### The Agent Changed a File It Should Not Have
+
+Run `/undo`. It reverts the last file change the agent made, one file per
+press, newest first. A modified file gets its old content back and a
+created file is deleted; shell commands the turn ran are not reverted, and
+`/undo` refuses if you edited the file yourself after the agent. See
+[Undoing a change](03_Workflow#undoing-a-change).
+
 ### Why Is the Review Tab Missing?
 
 Review requires Git and a project root. Open Imza inside a Git repository
@@ -77,6 +85,24 @@ are cleared when you switch sessions, change directory, or exit. Also,
 some shell constructs (output redirection, dynamic syntax) can never
 produce reusable grants and ask every time. See
 [Permissions](04_Permissions).
+
+### How Do I Stop Approving the Same Thing Every Run?
+
+Three ways, depending on how long you want the break to last:
+
+- **This session.** Choose *Allow for this session* in the approval
+  modal. The grant it installs covers later requests for the same
+  directory or command/subcommand pair, and it is forgotten when the
+  session ends (see [Grant lifetime](04_Permissions#grant-lifetime)).
+- **Every run.** Use `/permissions` to add the directory or command to
+  the persistent `allow` list. Imza saves it to `config.json` for you;
+  editing that section by hand works too, and both views stay in sync.
+  See [Persistent grants](04_Permissions#persistent-grants).
+- **Everything, this session.** `/auto` skips approval prompts until you
+  turn it off; the `auto` badge on the input box shows when it is on.
+  Hard restrictions still apply (see
+  [Skipping approvals](04_Permissions#skipping-approvals)). For a
+  headless run, the same switch is `--skip-permissions`.
 
 ### Can a Directory Grant Make Plan Mode Edit Files?
 
