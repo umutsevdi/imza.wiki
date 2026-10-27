@@ -8,7 +8,8 @@ restored later.
 The conversation (user and assistant turns, tool calls and results),
 todos, every revision of the session's
 [plan document](03_Workflow#the-plan-document), compacted-context
-metadata, the session mode (Plan/Build), the title, and the working
+metadata, the session mode (Plan/Build), the title, the usage totals
+and the per-request usage log each turn records, and the working
 directory it belongs to.
 
 Runtime-only state is never saved: permission grants, the `/undo` history,
@@ -50,3 +51,10 @@ Sessions live in the platform data directory (see
 lock, so concurrent Imza instances cannot corrupt each other's data. A
 background-loaded session index keeps listings fast. Only meaningful
 unsaved sessions are written.
+
+## Analytics
+
+`/usage` opens a spending dashboard: a per-day chart of tokens by model,
+per-model tables, and totals, for this session alone or for all saved
+sessions combined. The `Session` and `Total` tabs switch between them.
+

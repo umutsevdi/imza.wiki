@@ -63,11 +63,11 @@ switch. Embedding, speech, and image-generation models are hidden.
 
 ## Reasoning Effort
 
-`/variant` chooses the reasoning effort sent with each request:
-`off`, `low`, `default`, `high`. The active effort shows in the status
-line next to the model name. Reasoning is translated into whatever your
-provider and model support; unsupported fields are omitted rather than
-sent.
+`/variant <effort>` sets the reasoning effort sent with each request:
+`off`, `low`, `default`, `high`. The active effort shows
+in the status line next to the model name. Reasoning is translated into
+whatever your provider and model support; unsupported fields are omitted
+rather than sent.
 
 Your model and variant choices persist to the `providers` and `models`
 sections of your configuration file. Override them for one run with
@@ -76,6 +76,3 @@ sections of your configuration file. Override them for one run with
 See [Configuration](10_Configuration#models-and-reasoning-effort) for the keys
 and how reasoning effort is applied, and the
 [command line reference](Home#command-line).
-
-
-![Choosing reasoning effort](images/variant.png)

@@ -58,6 +58,8 @@ For day-to-day usage, start with the [user guide](Home).
 - Streaming Markdown and reasoning
 - Automatic context compaction
 - Repository, context, token, and cost usage information
+- `/usage`: spending dashboard with per-model and per-day token and cost
+  charts for this session and all saved sessions
 
 ## Sessions and Interface
 
@@ -72,4 +74,3 @@ For day-to-day usage, start with the [user guide](Home).
 Planned work, in no particular order:
 
 - Extension system
-- Local monthly usage analytics
