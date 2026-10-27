@@ -34,8 +34,8 @@ Two paths, same behavior:
 
 - **You mention it**: type `$name` in the prompt (autocomplete on `$`;
   see [the workflow page](03_Workflow)).
-- **The model requests it** through its `skill` tool, optionally with an
-  explicit `project` or `global` scope.
+- **The model requests it** through its `load_skill` tool, optionally with
+  an explicit `project` or `global` scope.
 
 Activation loads the instruction text and appends it to the system prompt
 of subsequent turns for the session. The skill's own folder becomes

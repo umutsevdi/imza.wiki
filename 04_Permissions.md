@@ -30,6 +30,13 @@ immediately before execution.
 - Access **outside** the trusted roots asks, unless a directory grant
   already covers the target. Approving one grants **that directory and
   all descendants** for the session.
+- **Sensitive files never inherit access.** A path with a `.git` part or a
+  secret-bearing name (`.env`, `.env.*`, `*.pem`, `*.key`, `id_rsa*`,
+  `id_ed25519*`, `id_ecdsa*`, `id_dsa*`, `credentials*`,
+  `.git-credentials`) asks for approval even inside the trusted roots or
+  an approved directory, and only an approval naming that exact file
+  accepts it. Approving one sensitive file grants that file alone, so
+  neighboring secrets keep asking.
 - **Listing and searching** are read-only discovery and allowed for any
   valid target.
 - **Deleting** a file or an empty directory always asks for approval, even
@@ -48,7 +55,14 @@ immediately before execution.
 
 - Each platform ships a catalog of common **inspection commands** that run
   without approval, plus read-only command/subcommand pairs (`git status`,
-  `npm ls`, `docker ps`, …) with their exact allowed flags.
+  `npm ls`, `docker ps`, …) with their allowed flags.
+- A catalog entry knows which **operands** are safe, so `git remote -v`
+  and `git stash list` run while `git remote add origin …`, `git branch
+  <name>`, `git tag <name>`, and `git config <key> <value>` ask.
+- Options that make a program read other configuration or run another
+  program always ask, even with a grant: `git -c …`, `--exec-path`,
+  `--config-env`, `--git-dir`, `--work-tree`. `git -C <dir>` and
+  `--no-pager` stay allowed.
 - Anything not covered (a mutating flag like `git branch -D`, an operand
   like `git remote add`, output redirection, or unrecognized syntax)
   asks.
@@ -62,8 +76,15 @@ immediately before execution.
 - **Compound commands** (`a && b`, `a; b`, pipes) must be fully covered
   before any part runs; approving one installs all required grants
   atomically.
-- Output redirection and dynamically composed commands can never produce
-  reusable grants; they ask on every execution.
+- A redirect that writes a file (`> out.txt`, `>> log`, `2> err`) and
+  dynamically composed commands can never produce reusable grants; they
+  ask on every execution. Discarding output (`2>/dev/null`) or duplicating
+  a stream (`2>&1`) writes nothing, so those commands still run without
+  approval.
+- **Shell commands touching secrets always ask.** Any command whose text
+  names a sensitive path (`cat .env`, `openssl x509 -in cert.pem`) asks on
+  every execution, even when the program itself is catalog-accepted or
+  granted, and the approval is never remembered as a command grant.
 - **Wrapping a command does not change its verdict.** Wrappers like
   `env`, `sudo`, `nice`, and `xargs` are peeled off and the program they
   invoke is classified, so `env FOO=x ls` is still accepted. Shell
