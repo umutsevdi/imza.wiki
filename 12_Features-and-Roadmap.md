@@ -66,6 +66,8 @@ For day-to-day usage, start with the [user guide](Home).
 - Persistent local sessions
 - Syntax highlighting
 - Headless mode
+- Agent Client Protocol (`--acp`): drive imza from editors and desktop
+  assistants over stdio, with live progress and client-answered approvals
 - Notification overlay for background activity and errors
 - Terminal notifications (OSC 9 / bell)
 

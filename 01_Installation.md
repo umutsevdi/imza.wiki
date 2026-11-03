@@ -86,6 +86,8 @@ imza --update
 ```
 
 This detects your OS and package manager, downloads the matching native
-installer, and launches it.
+installer, and launches it. On Linux the download runs behind a progress
+spinner; the installer then takes over the terminal and may ask for your
+sudo password.
 
 `imza --help` lists every command-line option.

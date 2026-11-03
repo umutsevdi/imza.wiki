@@ -23,6 +23,7 @@ approval prompts.
 | **[11. FAQ](11_FAQ)** | Common questions and troubleshooting. |
 | **[12. Features & roadmap](12_Features-and-Roadmap)** | The complete feature inventory and planned work. |
 | **[13. Why Imza](13_Why-Imza)** | Why the project exists and the direction it takes. |
+| **[14. ACP and Editor Integrations](14_ACP-and-Editor-Integrations)** | Run imza through code editors and IDEs over the Agent Client Protocol. |
 
 This wiki explains what Imza does and how to use it; it does not list
 every keyboard shortcut or command-line flag, because those change

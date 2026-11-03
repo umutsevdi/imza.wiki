@@ -79,3 +79,10 @@ last for the session (or the one-shot run) and are cleared on directory
 change or exit. They never override disabled tools or mode restrictions.
 
 See [Permissions](04_Permissions).
+
+## Agent Client Protocol (`--acp`)
+
+`imza --acp` serves the [Agent Client Protocol](https://agentclientprotocol.com)
+v1 over standard input and output, so an editor can drive Imza as a live
+agent. The client starts `imza --acp` as a subprocess and speaks
+newline-delimited JSON-RPC. See [Editors](14_Editors) for setup and usage.
