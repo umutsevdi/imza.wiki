@@ -1,4 +1,3 @@
-
 ![Layout](images/layout-new.png)
 
 Welcome to the Imza user wiki. Imza is a terminal-based coding agent: open
@@ -19,24 +18,28 @@ approval prompts.
 | **[7. Subagents](07_Subagents)** | Delegation to concurrent agents: roles, per-role models, transcripts. |
 | **[8. MCP servers](08_MCP-Servers)** | Connect external services: catalog, browser sign-in, custom endpoints, agent tool access. |
 | **[9. Headless mode](09_Headless-Mode)** | Run Imza from scripts and CI: `--ask`, `--exec`, pre-approved grants, exit codes. |
-| **[10. Configuration](10_Configuration)** | Every option in `config.json`, the data directory, and prompt overrides. |
-| **[11. FAQ](11_FAQ)** | Common questions and troubleshooting. |
-| **[12. Features & roadmap](12_Features-and-Roadmap)** | The complete feature inventory and planned work. |
-| **[13. Why Imza](13_Why-Imza)** | Why the project exists and the direction it takes. |
-| **[14. ACP and Editor Integrations](14_ACP-and-Editor-Integrations)** | Run imza through code editors and IDEs over the Agent Client Protocol. |
+| **[10. ACP & editor integrations](10_ACP-and-Editor-Integrations)** | Run Imza inside an editor over the Agent Client Protocol. |
+| **[11. Configuration](11_Configuration)** | Every option in `config.json`, the data directory, and prompt overrides. |
+| **[12. FAQ](12_FAQ)** | Common questions and troubleshooting. |
+| **[13. Features & roadmap](13_Features-and-Roadmap)** | The complete feature inventory and planned work. |
+| **[14. Why Imza](14_Why-Imza)** | Why the project exists and the direction it takes. |
 
-This wiki explains what Imza does and how to use it; it does not list
-every keyboard shortcut or command-line flag, because those change
-between releases. Press `/` for the command list, read the footer of the
-pane you are in for its keys, and run `imza --help` for the flags. For why
-the project exists, see [Why Imza](13_Why-Imza).
+## Keys, Commands, and Flags
+
+The wiki documents the key that starts a feature on the page that describes
+the feature. A page that names a feature without saying how to reach it is
+not usable.
+
+It does not reproduce the full key map, because those change between
+releases. The footer of the pane you are in is the authority for that pane.
+Press `/` for the command list, and run `imza --help` for the flags.
 
 ## Configuration File Locations
 
 Imza keeps everything it remembers between runs in a single JSON file,
 `config.json`, in the platform data directory. Open it with
 `imza --config`, which creates it when it is missing.
-[Configuration](10_Configuration) documents the path for each platform,
+[Configuration](11_Configuration) documents the path for each platform,
 every option in it, and the other files that live beside it.
 
 ## Command Line
@@ -45,11 +48,17 @@ every option in it, and the other files that live beside it.
 imza [directory] [options]
 ```
 
-A positional directory selects the working directory. The flags otherwise
-group into a few jobs: open a saved session (`--session`), override the model
-or reasoning effort for one run (`--model`, `--variant`), pre-approve access
-(`--allow-dir`, `--allow-cmd`), and run headless (`--ask`, `--exec`). See
-[Headless mode](09_Headless-Mode) for the scripting
-workflow and [Permissions](04_Permissions) for grants.
+A positional directory selects the working directory. The flags group into a
+few jobs:
+
+| Job | Flags |
+| --- | ----- |
+| Open a saved session | `--session` |
+| Override the model or reasoning effort for one run | `--model`, `--variant` |
+| Pre-approve access | `--allow-dir`, `--allow-cmd` |
+| Run headless | `--ask`, `--exec` |
+
+See [Headless mode](09_Headless-Mode) for the scripting workflow and
+[Permissions](04_Permissions) for grants.
 
 Run `imza --help` for the full list of flags.

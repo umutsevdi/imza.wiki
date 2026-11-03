@@ -19,6 +19,25 @@ and delegate research. It produces a
 following Build turn (editing, writing, shell, todos, build subagents)
 carries out. Permission grants never override mode restrictions.
 
+### How Do I Add a Note to a Plan?
+
+Focus the plan pane with `Ctrl+E`, move to a block with `↑`/`↓`, press
+`Enter` to add a note, then `s` to submit the notes as a revision. See
+[Annotating the plan](03_Workflow#annotating-the-plan).
+
+### How Do I Leave a Review Comment?
+
+On the Review tab, move to the line with `↑`/`↓` and press `Enter` to open
+the comment editor. `e` edits the selected comment, `DEL` deletes it, and
+`p` sends the whole set to Plan. See [Review](03_Workflow#review).
+
+### Where Does an Exported Document Go?
+
+`e` in the tool-call viewer writes the content to
+`.imza/<timestamp>-<name>.md` under the project root and opens it in your
+editor. Set `$VISUAL` or `$EDITOR` to choose the editor. See
+[Reading the conversation](03_Workflow#reading-the-reply).
+
 ### Where Do I Find My Previous Plans?
 
 Every plan revision is kept for the session, along with the build logs and
@@ -29,11 +48,9 @@ opens it in a viewer. See
 
 ### The Agent Changed a File It Should Not Have
 
-Run `/undo`. It reverts the last file change the agent made, one file per
-press, newest first. A modified file gets its old content back and a
-created file is deleted; shell commands the turn ran are not reverted, and
-`/undo` refuses if you edited the file yourself after the agent. See
-[Undoing a change](03_Workflow#undoing-a-change).
+A modified file gets its old content back and a created file is deleted. Shell
+commands the turn ran are not reverted. `/undo` refuses if you edited the file
+yourself after the agent.
 
 ### Why Is the Review Tab Missing?
 
@@ -160,4 +177,4 @@ new.
 *Imza* is Turkish for *signature*. It is the engineer's signature as an
 act of accountability: you sign work you have reviewed and understood,
 and stand behind it, even when you did not write every line yourself.
-See [Why Imza](13_Why-Imza).
+See [Why Imza](14_Why-Imza).

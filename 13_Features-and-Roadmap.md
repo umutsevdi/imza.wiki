@@ -10,7 +10,7 @@ For day-to-day usage, start with the [user guide](Home).
 - Generated and manual review comments
 - Review → Plan handoff
 - Handoff report: a written account of what was planned and how it turned out
-- Viewer export: save any open document under `.imza/` and open it in your editor
+- Viewer export: save any open document under `.imza/` and open it in your editor (see [Reading the conversation](03_Workflow#reading-the-reply))
 - `/undo`: revert the last file change, one step per press
 - Structured questions and task tracking
 - Prompt queueing and generation interruption
@@ -28,7 +28,7 @@ For day-to-day usage, start with the [user guide](Home).
 - Bundled `imza-docs` skill: the agent answers questions about Imza itself
 - `@file` file attachments
 - `$skill` skill mentions
-- Image and multimodal prompt attachments
+- Image and multimodal prompt attachments (see [`@file` attachments](03_Workflow#prompt-syntax-and-autocomplete))
 - `imza.fs.copy` / `imza.fs.move` file transfers through the permission gate
 
 ## MCP Servers
@@ -40,7 +40,7 @@ For day-to-day usage, start with the [user guide](Home).
   with background token renewal
 - Live tool updates and automatic reconnection
 - Per-server timeouts and `${VAR}` environment references
-- Connected servers surfaced in the sidebar and to the agent
+- Connected servers surfaced in the side panel and to the agent
 
 ## Permissions and Control
 
@@ -73,6 +73,5 @@ For day-to-day usage, start with the [user guide](Home).
 
 ## What's Next
 
-Planned work, in no particular order:
-
-- Extension system
+The next planned piece of work is an extension system. The list above is the
+current inventory; this section names only what is actively planned.

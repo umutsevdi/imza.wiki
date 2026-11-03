@@ -98,21 +98,22 @@ immediately before execution.
 ### Persistent Grants
 
 Grants you approve during a session are forgotten when it ends. `/permissions`
-manages the persistent `allow` list, showing the granted directories and
-commands, adding a directory by
-path or a command by its command line, and removing entries. An addition is
-saved to the config and takes effect immediately; a removal is saved and
-takes effect on the next start. The dialog applies the same rules as
-`--allow-cmd`; only inspectable, reusable commands become grants, and
-deletion programs are refused outright. Navigate with `↑↓`, `Enter` adds
-the entry in the form, `DEL` removes the selected row after a confirmation,
-`Tab` switches between directories and commands, and `Esc` closes.
+manages the persistent `allow` list. It shows the granted directories and
+commands, adds a directory by path or a command by its command line, and
+removes entries. An addition is saved to the config and takes effect
+immediately; a removal is saved and takes effect on the next start. The
+dialog applies the same rules as `--allow-cmd`; only inspectable, reusable
+commands become grants, and deletion programs are refused outright.
+
+Navigate with `↑↓`, `Enter` adds the entry in the form, `DEL` removes the
+selected row after a confirmation, `Tab` switches between directories and
+commands, and `Esc` closes.
 
 ![Permission modal](images/permissions.png)
 
 The dialog edits the same `allow` section of `config.json` that you can
 edit by hand with `imza --config` (see
-[Configuration](10_Configuration#permission-grants)); the two stay in sync:
+[Configuration](11_Configuration#permission-grants)); the two stay in sync:
 
 ```json
 {
@@ -145,7 +146,7 @@ Grants last for the **current chat session and working directory** and are
 cleared when you start or open a different session, successfully change
 directory, or exit.
 Active grants are visible in the
-[side panel](03_Workflow#status-line-and-side-panel).
+[side panel](03_Workflow#the-interface).
 
 ### Skipping Approvals
 

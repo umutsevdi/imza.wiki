@@ -12,10 +12,9 @@ imza --session my-session-id --exec "finish the TODOs in NOTES.md"
 ```
 
 `--ask` runs one Plan-mode turn (read-only: no edits or writes, shell
-limited to read-only commands); `--exec`
-runs one Build-mode turn subject to permissions. Final assistant content
-goes to **stdout**, diagnostics to **stderr**, and update banners are
-suppressed.
+limited to read-only commands); `--exec` runs one Build-mode turn subject to
+permissions. Final assistant content goes to **stdout**, diagnostics to
+**stderr**, and update banners are suppressed.
 
 When stdout is a terminal, the answer is printed as formatted Markdown that
 fits your terminal width, and `--update` shows a live progress display. When
@@ -59,10 +58,14 @@ Notes for scripts:
 | Code | Meaning |
 |---|---|
 | `0` | Success |
-| `1` | Provider failure |
+| `1` | Provider failure, or a configuration that failed to load before any turn ran |
 | `3` | A required permission could not be presented (unattended) |
 | `4` | Tool failure |
 | `130` | Interrupted |
+
+A configuration error prints `config error (<code>): <message>` and exits
+`1` before the session starts. The number in the message is the internal
+status code, not the process exit code.
 
 ```sh
 imza --exec "update the changelog for this release" \
@@ -80,9 +83,9 @@ change or exit. They never override disabled tools or mode restrictions.
 
 See [Permissions](04_Permissions).
 
-## Agent Client Protocol (`--acp`)
+## Next: editors
 
-`imza --acp` serves the [Agent Client Protocol](https://agentclientprotocol.com)
-v1 over standard input and output, so an editor can drive Imza as a live
-agent. The client starts `imza --acp` as a subprocess and speaks
-newline-delimited JSON-RPC. See [Editors](14_Editors) for setup and usage.
+`imza --acp` serves the Agent Client Protocol over standard input and
+output, which is how an editor drives Imza as a live agent. It is a run mode
+of its own rather than a headless flag, and it has its own page:
+[ACP and editor integrations](10_ACP-and-Editor-Integrations).

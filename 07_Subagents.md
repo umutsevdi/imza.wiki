@@ -24,14 +24,15 @@ or manage todos themselves.
 
 `/subagents` opens the role editor. Builder and Research take their own
 model and reasoning effort; a role without an explicit model falls back to
-the main selection. Basic covers the one-shot passes (session titles, AI
-Review, and Handoff) and takes a model only: its passes are extraction
-tasks with self-contained instructions, so it runs without reasoning by
-default. Set an effort for it by hand in the configuration file if you
-want one.
+the main selection.
+
+Basic covers the one-shot passes: session titles, AI Review, and Handoff. It
+takes a model only. Its passes are extraction tasks with self-contained
+instructions, so it runs without reasoning by default. Set an effort for it
+by hand in the configuration file if you want one.
 
 The editor writes the `models` section. See
-[Configuration](10_Configuration#models-and-reasoning-effort) for the
+[Configuration](11_Configuration#models-and-reasoning-effort) for the
 keys, the per-role defaults, and how reasoning effort is applied.
 
 ## What You See
@@ -44,7 +45,7 @@ keys, the per-role defaults, and how reasoning effort is applied.
   main agent summarizes them for you.
 - Subagent approvals surface through the same modal queue as yours,
   labeled with the child agent's name.
-- The [status line](03_Workflow#status-line-and-side-panel) shows how
+- The [status line](03_Workflow#status-line) shows how
   many agents are running.
 
 Cancellation is cooperative: interrupting the turn stops subagents at

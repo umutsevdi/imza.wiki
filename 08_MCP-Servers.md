@@ -72,24 +72,29 @@ Imza discovers the authorization server from the server itself (no
 endpoints to configure), registers a client automatically, and uses PKCE
 with a localhost callback. No password is involved.
 
-If no browser can be opened (Imza running over SSH, for example), the
-wait times out after five minutes and the row shows the sign-in link to
-open by hand. The link's `127.0.0.1` callback port must still reach the
-machine running Imza (an SSH port forward of that port does it), so
-headless setups may prefer a `(key)` service instead.
+If no browser can be opened, for example when Imza runs over SSH, the wait
+times out after five minutes. The row then shows the sign-in link to open by
+hand.
+
+The link's `127.0.0.1` callback port must still reach the machine running
+Imza. An SSH port forward of that port does it. Headless setups may prefer a
+`(key)` service instead.
 
 Tokens live in your local configuration file under the server's `oauth`
-object. Unlike model API keys, they are not moved to the OS keychain. When an
-access token expires Imza renews it in the background; if renewal fails the
-row shows that sign-in is needed again; press **Sign in** to redo it.
+object. Unlike model API keys, they are not moved to the OS keychain.
+
+When an access token expires Imza renews it in the background. If renewal
+fails, the row shows that sign-in is needed again; press **Sign in** to redo
+it.
 
 ## How the Agent Uses Servers
 
-The agent sees every server you configured, connected or not. When a
-task needs one, it loads that server's tool reference (names,
-descriptions, argument schemas) and calls the tools directly. With the
-matching servers connected you can ask it to check a Sentry issue, find
-the Linear issue for a bug, or pull up a library's current API.
+The agent sees every server you configured, connected or not. When a task
+needs one, it loads that server's tool reference (names, descriptions,
+argument schemas) and calls the tools directly.
+
+With the matching servers connected you can ask it to check a Sentry issue,
+find the Linear issue for a bug, or pull up a library's current API.
 
 An offline server connects when the agent loads it, once you say yes.
 `--allow-mcp <id>` says yes ahead of time for one run (see
@@ -106,9 +111,10 @@ effect immediately.
 
 ## In the Configuration File
 
-Servers are stored under `mcp_servers` in your configuration file, one entry per
-id, keyed by the transport and address you chose. That is where you can see the
-stored token, set `autoload` for a server you always want connected, raise
-`timeout_secs` for a slow one (the `/mcp` form offers that field only for
-custom HTTP servers), or add `headers`.
-See [Configuration](10_Configuration#mcp-servers) for every key and its default.
+Servers are stored under `mcp_servers` in your configuration file, one entry
+per id, keyed by the transport and address you chose. Editing the file is how
+you inspect the stored token, set `autoload` for a server you always want
+connected, raise `timeout_secs` for a slow one, or add `headers`. The `/mcp`
+form offers the timeout field only for custom HTTP servers.
+
+See [Configuration](11_Configuration#mcp-servers) for every key and its default.

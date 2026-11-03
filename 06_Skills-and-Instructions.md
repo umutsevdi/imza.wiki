@@ -33,7 +33,7 @@ wins.
 Two paths, same behavior:
 
 - **You mention it**: type `$name` in the prompt (autocomplete on `$`;
-  see [the workflow page](03_Workflow)).
+  see [the workflow page](03_Workflow#prompt-syntax-and-autocomplete)).
 - **The model requests it** through its `load_skill` tool, optionally with
   an explicit `project` or `global` scope.
 
@@ -58,15 +58,26 @@ them. Manage them in `/skills`: `↑↓` rows · `←→` policy · `Space`/`Ent
 the policy list and confirm · `DEL` remove the skill from disk (with a
 confirmation).
 
-The section separates `global` policies from `projects` policies keyed by project
-root path, so a policy set in one repository does not follow you to another.
-See [Configuration](10_Configuration#skill-policies) for the shape.
+The section separates `global` policies from `projects` policies keyed by
+project root path. A policy set in one repository does not follow you to
+another. See [Configuration](11_Configuration#skill-policies) for the shape.
 
 ### Bundled Skills
 
 Imza ships its own user manual as a bundled skill, `imza-docs`, so the
 agent can answer questions about Imza itself. Bundled skills are part of
-the application, not your configuration:
+the application, not your configuration: they cannot be removed, and a
+policy entry naming one has no effect.
+
+### Writing a Skill
+
+`/make-skill <description>` drafts a skill from a workflow description. It
+explores the repository first, then writes
+`<project-root>/.agents/skills/<name>/SKILL.md` with YAML front matter and
+numbered steps, plus any helper scripts the workflow needs. The new skill
+appears in `$` autocomplete after the next workspace scan.
+
+The description is capped at 2000 characters.
 
 ### Installing Skills
 
@@ -106,10 +117,9 @@ directory rescans instructions, skills, and repository state.
 ### Additional Instruction Files
 
 Your configuration can name extra files to load after the project
-instruction file, which is useful for conventions that live outside it
-(for example a shared house style, or guidelines you do not want to commit
-to the repository). Open the configuration with `imza --config` and add an
-`instructions` list:
+instruction file. Use it for conventions that live outside the repository,
+such as a shared house style or guidelines you do not want to commit. Open
+the configuration with `imza --config` and add an `instructions` list:
 
 ```json
 {
@@ -122,4 +132,4 @@ when there is no project root), and absolute paths are used as given. Each
 file is appended in the order listed, under the same 32 KiB cap as
 `AGENTS.md`. Files that do not exist are skipped, so one list can be
 shared across machines. See
-[Configuration](10_Configuration#instruction-files) for the key.
+[Configuration](11_Configuration#instruction-files) for the key.
