@@ -69,6 +69,26 @@ they expire. Use a different Label to sign in with more than one account.
 
 ![OpenAI subscriptions](images/connect-openai.png)
 
+## Amazon Bedrock without a key
+
+Bedrock works two ways. Paste a Bedrock API key into `/connect` and Imza sends
+it as a bearer token, like any other provider. Or leave the key empty and Imza
+signs each request with SigV4 using the machine's own AWS identity. This is
+the same pattern as OpenAI sign-in: no long-lived secret is pasted anywhere,
+the credential comes from where the machine already keeps it.
+
+With the key empty, Imza looks up credentials in this order:
+
+1. `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`, plus the optional
+   `AWS_SESSION_TOKEN`
+2. `AWS_WEB_IDENTITY_TOKEN_FILE` and `AWS_ROLE_ARN`, as on Kubernetes pods
+   with IRSA
+3. `AWS_CONTAINER_CREDENTIALS_RELATIVE_URI`, as on ECS and EKS tasks
+
+If none of these resolve, the request fails and Imza shows the error instead
+of sending it unsigned. Set `AWS_REGION` to pick the region; it defaults to
+`us-east-1`.
+
 ## Exceptions
 
 Four providers run in your own cloud tenancy. They take an API key like any
@@ -85,8 +105,8 @@ Imza, then add the provider in `/connect` as usual.
 
 The API key still goes in the connections screen, and Imza stores it in your
 keychain. For Bedrock that key is a Bedrock API key, not an access key pair.
-Imza sends it as a bearer token and does not sign requests with AWS
-credentials.
+Imza sends it as a bearer token. To authenticate with the machine's own AWS
+identity instead, see [Amazon Bedrock without a key](#amazon-bedrock-without-a-key).
 
 These four providers have no model-listing endpoint, so their model list comes
 from the built-in catalog. Test still sends a real one-token request, so a key
