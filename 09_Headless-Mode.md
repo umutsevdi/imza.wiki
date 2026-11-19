@@ -53,6 +53,25 @@ Notes for scripts:
 - The interactive question tool is unavailable.
 - Headless runs never emit terminal notifications.
 
+## Saved Transcripts and JSON Output
+
+Every one-shot run saves its full transcript automatically: prompts, replies,
+and tool calls are written under the data directory's `unattended/` folder.
+These files never join the session index, so `/sessions` and `--session ls`
+do not list them. See [Configuration](11_Configuration) for where the data
+directory lives on your platform.
+
+`--output-json <path>` writes a machine-readable record for the run:
+
+| Field | Meaning |
+|---|---|
+| `kind` | `success`, `provider_failure`, `blocked_permission`, `tool_failure`, or `interrupted` |
+| `error` | Empty on success, otherwise a short diagnostic |
+| `output` | The final assistant message |
+| `session_file` | Path of the saved transcript, when the save succeeded |
+
+Combine the record with the exit codes below to branch reliably in scripts.
+
 ## Exit Codes
 
 | Code | Meaning |

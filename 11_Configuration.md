@@ -13,6 +13,18 @@ The configuration file references the <https://imza.run/config.schema.json>
 schema. If the JSON file is invalid, imza will immediately exit with an error 
 code. Default configuration values are omitted automatically.
 
+## Capabilities
+
+```json
+{ "capabilities": { "web": true, "subagents": 8 } }
+```
+
+Run-level switches read once at startup. `web: false` disables the agent's
+web access for the run; `subagents` caps how many concurrent tasks one
+subagent call may delegate, with `0` disabling delegation entirely (review
+passes and session titles are unaffected). The `--web` and `--max-subagents`
+command-line flags override these values for that process.
+
 ## Credentials
 
 API keys and subscription tokens are not stored in `config.json`. They live in
@@ -158,24 +170,6 @@ are cleared when you switch sessions, change directory, or exit.
 
 See [Permissions](04_Permissions#persistent-grants).
 
-## Sidebar Widgets
-
-```json
-{ "sidebar": { "changed_files": false, "context": false } }
-```
-
-| Key | Type | Default | Widget |
-|---|---|---|---|
-| `documents` | boolean | `true` | Plans and their revisions. |
-| `review_comments` | boolean | `true` | Comments anchored in the review diff. |
-| `tasks` | boolean | `true` | The agent's task list. Appears only when there are items. |
-| `changed_files` | boolean | `true` | Files changed in the working tree. Wide layouts, and only with a Git repository that has changes. |
-| `context` | boolean | `true` | Instruction file, attachments, loaded skill names, connected MCP servers. Wide layouts only. |
-| `permissions` | boolean | `true` | Active session grants. Wide layouts, and only when a grant changes the defaults. |
-
-Imza reads this section once at startup, so an edit takes effect on the next
-launch. Omitting a key keeps that widget visible.
-
 ## Instruction Files
 
 ```json
@@ -224,7 +218,6 @@ hand.
 | Old key | Replacement |
 |---|---|
 | `providers[].provider_id` | `providers[].id`, used only when `id` is absent |
-| `sidebar.plans` | `sidebar.documents`, used only when `documents` is absent |
 | `models.reviewer` | `models.basic`, used only when `basic` is absent |
 
 ## Full Configuration
@@ -233,6 +226,7 @@ hand.
 {
   "$schema": "https://imza.run/config.schema.json",
   "preferences": { "credentials": "os" },
+  "capabilities": { "web": true, "subagents": 8 },
   "providers": [
     { "id": "openai" },
     { "id": "custom", "label": "ollama", "endpoint": "http://localhost:11434/v1" }
@@ -255,7 +249,6 @@ hand.
     "directories": ["scratch"],
     "commands": [{ "program": "rg" }, { "program": "git", "subcommand": "status" }]
   },
-  "sidebar": { "context": false },
   "instructions": ["CONTRIBUTING.md", "/home/me/rules.md"]
 }
 ```

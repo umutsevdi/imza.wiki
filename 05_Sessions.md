@@ -21,6 +21,11 @@ running subagents, pending modals, and interrupt state start fresh on
 restore. Provider credentials and preferences live in configuration, not in
 sessions.
 
+One-shot runs (`--ask` / `--exec`) save their transcript under the data
+directory's `unattended/` folder instead; those files never join the session
+index. See
+[Headless mode](09_Headless-Mode#saved-transcripts-and-json-output).
+
 ## In the TUI
 
 - Exiting Imza saves the session automatically, then lists recent

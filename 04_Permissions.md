@@ -11,10 +11,14 @@ way you would treat running a command yourself.
 Three separate decisions:
 
 1. **Runtime flags** decide whether a tool exists at all this run
-   (`--web false`, `--shell false`, attended vs. headless).
+   (`--web false`, `--shell false`, attended vs. headless). The config
+   `capabilities` section sets defaults (`web`, `subagents`); a
+   command-line flag wins for that process.
 2. **Session mode** applies Plan/Build restrictions.
 3. **Permission policy** accepts, asks about, or rejects the specific
-   request.
+   request. `capabilities.subagents` caps the tasks one subagent call may
+   delegate (0 disables delegation); internal runs such as review passes
+   and session titles are not limited by it.
 
 A grant cannot re-enable a disabled tool or override a mode restriction.
 Malformed requests fail closed, and every request is re-checked

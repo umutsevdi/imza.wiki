@@ -66,6 +66,8 @@ For day-to-day usage, start with the [user guide](Home).
 - Persistent local sessions
 - Syntax highlighting
 - Headless mode
+- Automatic transcript saving for one-shot runs (`--ask` / `--exec`) and
+  `--output-json`: a machine-readable result record for scripts and CI
 - Agent Client Protocol (`--acp`): drive imza from editors and desktop
   assistants over stdio, with live progress and client-answered approvals
 - Notification overlay for background activity and errors
