@@ -11,7 +11,7 @@ approval prompts.
 |---|---|
 | **[1. Installation](01_Installation)** | Get a binary, build from source, first launch, updates. |
 | **[2. Connecting a model](02_Connecting-a-Model)** | Providers, API keys, subscriptions, local models, model & reasoning selection. |
-| **[3. The workflow](03_Workflow)** | Plan → Build → Review: the plan document, the chat tab, prompt syntax, the review pane, and the sidechat. |
+| **[3. The workflow](03_Workflow)** | Plan → Build → Review: the plan document, the chat tab, prompt syntax, the review pane, staging and committing, and the sidechat. |
 | **[4. Permissions](04_Permissions)** | Approval prompts, directory & shell grants, unattended runs. |
 | **[5. Sessions](05_Sessions)** | Persistence, restoring, deleting chat sessions. |
 | **[6. Skills & instructions](06_Skills-and-Instructions)** | `$skills`, project instruction files, skill policies. |
@@ -62,3 +62,8 @@ See [Headless mode](09_Headless-Mode) for the scripting workflow and
 [Permissions](04_Permissions) for grants.
 
 Run `imza --help` for the full list of flags.
+
+## Feedback
+
+Send suggestions and bug reports to [support@imza.run](mailto:support@imza.run),
+or [open an issue](https://github.com/umutsevdi/imza/issues) on GitHub.

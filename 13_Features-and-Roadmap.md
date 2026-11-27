@@ -12,6 +12,8 @@ For day-to-day usage, start with the [user guide](Home).
 - Handoff report: a written account of what was planned and how it turned out
 - Viewer export: save any open document under `.imza/` and open it in your editor (see [Reading the conversation](03_Workflow#reading-the-reply))
 - `/undo`: revert the last file change, one step per press
+- Staging and committing from the side panel, with or without a push (see
+  [Staging and Committing](03_Workflow#staging-and-committing))
 - Structured questions and task tracking
 - Prompt queueing and generation interruption
 - Sidechat

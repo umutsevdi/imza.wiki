@@ -78,8 +78,9 @@ automatically when you exit.
 
 Installed builds check for a newer compatible release in the background at
 most once a day. When one is found, a notice appears in the side panel and
-at startup. Checks never install anything on their own. To download and
-install the update:
+at startup. Checks never install anything on their own; the frequency is
+configurable, see [Update Checks](11_Configuration#update-checks). To
+download and install the update:
 
 ```sh
 imza --update

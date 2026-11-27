@@ -38,6 +38,28 @@ This security warning can be disabled by adding the following line in the config
 { "preferences": { "credentials": "plaintext" } }
 ```
 
+## Update Checks
+
+```json
+{ "preferences": { "update_checks": "weekly" } }
+```
+
+Installed builds look for a newer release in the background and show a
+notice when one is available. `daily` (the default) checks at most once a
+day, `weekly` at most once a week, and `off` disables both the check and
+the notice. `imza --update` always checks, regardless of this setting.
+
+## Session Retention
+
+```json
+{ "preferences": { "trim_frequency": "weekly" } }
+```
+
+How long saved sessions and one-shot transcripts are kept: `weekly` (7
+days), `monthly` (30, the default), or `never`. Cleaned up in the
+background at startup; see [Sessions](05_Sessions#storage) for what is
+never deleted.
+
 ## Models and Reasoning Effort
 
 ```json
@@ -225,7 +247,7 @@ hand.
 ```json
 {
   "$schema": "https://imza.run/config.schema.json",
-  "preferences": { "credentials": "os" },
+  "preferences": { "credentials": "os", "update_checks": "daily", "trim_frequency": "monthly" },
   "capabilities": { "web": true, "subagents": 8 },
   "providers": [
     { "id": "openai" },

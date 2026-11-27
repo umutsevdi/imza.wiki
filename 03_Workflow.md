@@ -354,13 +354,56 @@ The side panel collects:
 | ------ | ----- |
 | **Todos** | The agent's task list |
 | **Documents** | Plan revisions, build logs, and handoff reports in order; click one to open it in a viewer |
-| **Changed files** | Files changed in the working tree, linking into Review |
+| **Changed files** | Staged and unstaged files with a checkbox each, plus Stage All, Commit and Push buttons; clicking a path opens it in Review |
 | **Review comments** | Comments anchored in the review diff |
 | **Context** | Instruction file, attachments, loaded skills |
 | **Permissions** | Active session grants |
 | **Update** | A notice when a newer release is available |
 
 The narrow layout trims it to todos and review comments.
+
+### Staging and Committing
+
+The **Changed files** widget splits your work into what the next commit will
+take and what it will not. Staged files come first with a checked box
+(`▣`), then an *Unstaged* divider, then everything else with an empty box
+(`☐`). A file with both staged and unstaged changes sits in the staged group.
+Click a box to stage or unstage that file; click the path to open it in
+Review. The box flips at once and Git confirms it a moment later. If Git
+refuses, the file returns to its previous group and a notification explains
+why.
+
+Under the list are three buttons. **Stage All** stages every changed file.
+Once everything is staged it becomes **Unstage All**, which takes them all
+out of the index again without touching the files. **Commit** opens the
+commit dialog, and **Push** pushes the current branch.
+
+The **Commit** button (or `/commit`) opens the commit dialog:
+
+- A title line and a multi-line description. `Enter` commits; `Alt+Enter`
+  starts a new line (`Alt+Shift+Enter` on Windows).
+- The staged file count and `+added −deleted` totals.
+- The branch and remote the commit will go to, for example
+  ``Changes will be committed to `main` at git@github.com:you/repo.git``.
+
+**Commit** and `/commit` need at least one staged file. With none, **Commit**
+reports "Stage at least one file first." and `/commit` reports "Stage at
+least one file before committing."
+
+**Commit** runs `git commit` and closes the dialog. **Push** commits and then
+pushes the branch (setting the upstream with `-u` when the branch has none).
+Both report their result as a notification: `Committed abc1234 Your message`,
+then `Pushed …`, or, if the push is rejected or the network is down,
+`Push failed: …` with Git's own explanation, so a failure is never missed
+after the dialog is gone. `Esc` closes the dialog without committing.
+
+The **Push** button under the list pushes without committing, and reports
+the result the same way.
+
+Review keeps showing the whole working tree against `HEAD`, staged or not,
+so staging a file never hides it from the diff.
+
+![Commit Modal](images/commit.png)
 
 ### Notifications
 

@@ -66,6 +66,13 @@ A session is written when it has at least one item and has changed since the
 last save. An empty session, or one that was just restored and not touched,
 is not rewritten.
 
+Sessions do not pile up forever: `preferences.trim_frequency` in
+config.json (see [Configuration](11_Configuration#session-retention)) sets
+how long they are kept. At startup imza deletes, in the background, every
+saved session and one-shot transcript older than that; the default keeps a
+month, and `never` disables the cleanup. The session being opened and any
+session open in another imza process are left alone.
+
 ## Analytics
 
 `/usage` opens a spending dashboard: a per-day chart of tokens by model,

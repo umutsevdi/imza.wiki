@@ -163,12 +163,13 @@ one (you need at least one connection, use `/connect`).
 ### Imza Found an Update, How Do I Install It?
 
 Run `imza --update`. Checks happen at most once a day and never install
-on their own. See [Installation](01_Installation).
+on their own; see [Update Checks](11_Configuration#update-checks) to change
+how often they run. See [Installation](01_Installation).
 
-### Something Looks Like a Bug
+### How Do I Report a Bug or Suggest a Feature?
 
-Please [open an issue](https://github.com/umutsevdi/imza/issues) for anything
-new.
+Send an email to [support@imza.run](mailto:support@imza.run). You can also
+[open an issue](https://github.com/umutsevdi/imza/issues) on GitHub.
 
 ## About
 
