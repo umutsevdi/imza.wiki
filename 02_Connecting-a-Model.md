@@ -128,6 +128,45 @@ The message is the provider's own wording, so it is the most reliable clue. A
 wrong model name causes most `404`s, and a key copied from a different
 workspace causes most `401`s.
 
+## Migrating from OpenCode or Codex
+
+If you have used [OpenCode](https://opencode.ai) or the
+[Codex CLI](https://github.com/openai/codex) on this machine, Imza notices on
+its first launch and offers to bring their settings over. The wizard lists the
+tools it found. Pick one and press Enter to import, or Esc to skip. Nothing is
+read or written until you choose, and only the tool you picked is imported.
+
+The import covers:
+
+- **Provider connections.** Every provider that has a credential, read from
+  the tool's config and its credential store. Keys are stored the same way as
+  any other connection (see [Credentials](11_Configuration#credentials)). Your
+  default model becomes the active one.
+- **MCP servers.** Local servers keep their command, args, environment and
+  working directory. Remote servers keep their URL and headers, and a
+  `Bearer` header becomes the server's token. OAuth-protected servers are
+  added without credentials. Sign in to them from `/mcp`.
+- **Instruction files.** Local paths from the tool's instruction list.
+
+Providers the tool knows but Imza's catalog does not are added as **Custom**
+connections under the tool's name, when they have an endpoint. Custom models,
+agents, permissions and skills are not migrated. Entries Imza cannot use are
+left out quietly. The wizard reports only a file it could not read.
+
+OpenCode keeps its logins in its own database. Imza asks the `opencode`
+command to export them with `opencode auth export`. If the command is not on
+your `PATH` or fails, Imza reads OpenCode's older `auth.json` instead and says
+so in the wizard. Both OpenCode's current config layout and its older one are
+read.
+
+For Codex, a ChatGPT login carries over as a working subscription connection
+and an API key as the `openai` connection. Custom providers from
+`config.toml` come over with the key from the environment variable they name,
+so that variable must be set when Imza starts.
+
+The wizard appears only when Imza has no connections yet. If you skip it and
+change your mind later, open `/connect` and add the providers by hand.
+
 ## Choosing the Active Model
 
 `/model` opens the model picker. It lists every model from all your

@@ -65,7 +65,9 @@ imza ~/Source/my-project
 ```
 
 On first launch there is no provider configured, so the **Connections**
-modal opens automatically:
+modal opens automatically. If OpenCode or Codex is installed, the
+[migration wizard](02_Connecting-a-Model#migrating-from-opencode-or-codex)
+opens first.
 
 ![First launch: connections modal](images/first-launch.png)
 
