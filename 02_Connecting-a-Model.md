@@ -170,8 +170,9 @@ change your mind later, open `/connect` and add the providers by hand.
 ## Choosing the Active Model
 
 `/model` opens the model picker. It lists every model from all your
-connections, filterable by text, with the provider, model id, and context
-window where known. Your current model is tagged `· current` at the top. Press
+connections. Filter by model name, model id, or provider. Each row shows the
+provider, model id, and context window where known. Long lists scroll to
+follow the cursor. Your current model is tagged `· current` at the top. Press
 Enter to switch. Embedding, speech, and image-generation models are hidden.
 
 ## Reasoning Effort

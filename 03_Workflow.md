@@ -52,7 +52,7 @@ itself is only ever changed by the agent.
 | `↑` `↓` | Move between blocks and notes |
 | `[` `]` | Jump to the previous or next section |
 | `Enter` | Add a note on the selected block; save it while editing |
-| `Alt+Enter` | Insert a line break inside a note |
+| `Shift+Enter` | Insert a line break inside a note |
 | `e` | Edit the selected note |
 | `DEL` | Delete the selected note |
 | `s` | Revise Plan |
@@ -213,8 +213,21 @@ between sending a prompt and reading the answer.
 - **Enter** submits. **Esc** backs out of whatever is happening: it
   closes autocomplete first, then cancels the newest queued message, then
   interrupts the running turn.
-- Multi-line pastes stay one prompt (bracketed paste); `Alt+Enter`
-  (`Alt+Shift+Enter` in Windows Terminal) inserts a manual line break.
+- Multi-line pastes stay one prompt (bracketed paste); `Shift+Enter`
+  inserts a manual line break.
+- `Ctrl+Backspace` and `Shift+Backspace` both delete the previous word;
+  `Shift+Delete` clears the whole draft (attachments stay).
+- `Shift+Enter`, `Shift+Backspace` and `Shift+Delete` use the kitty
+  keyboard protocol, which Imza switches on at startup. Alacritty, Ghostty,
+  Kitty, WezTerm, foot, iTerm2 and VS Code send these keys through unchanged.
+  macOS Terminal.app does not and sends a plain key instead.
+- Inside **tmux** (3.2 or newer) add this to `tmux.conf` and restart the
+  tmux server so modified keys pass through:
+
+  ```tmux
+  set -g extended-keys on
+  set -as terminal-features ',xterm-*:extkeys'
+  ```
 - `Ctrl+Up`/`Ctrl+Down` recall the last 100 submitted prompts (persisted
   across runs). With a single-line input, plain `Up`/`Down` scroll the
   conversation.
@@ -380,8 +393,8 @@ commit dialog, and **Push** pushes the current branch.
 
 The **Commit** button (or `/commit`) opens the commit dialog:
 
-- A title line and a multi-line description. `Enter` commits; `Alt+Enter`
-  starts a new line (`Alt+Shift+Enter` on Windows).
+- A title line and a multi-line description. `Enter` commits; `Shift+Enter`
+  starts a new line.
 - The staged file count and `+added −deleted` totals.
 - The branch and remote the commit will go to, for example
   ``Changes will be committed to `main` at git@github.com:you/repo.git``.

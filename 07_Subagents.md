@@ -21,7 +21,7 @@ is only allowed from a Build parent, and subagents cannot delegate further
 or manage todos themselves.
 
 To limit or disable delegation, set `capabilities.subagents` in your config
-(0-8; 0 disables the subagent tool) or pass `--max-subagents <0-8>` on the
+(a number from 0 to 8) or pass `--max-subagents <0-8>` on the
 command line, which wins for that process. The limit scopes to parallel
 delegation only: session titles, AI Review, and Handoff keep running even
 at 0.
