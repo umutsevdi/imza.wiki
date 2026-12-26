@@ -1,9 +1,9 @@
 # Connecting a Model
 
 Imza talks to OpenAI-compatible endpoints and the Anthropic Messages API,
-including models you host yourself. Open the connections screen at any time
-with `/connect`. To connect external tool servers instead, see
-[MCP servers](08_MCP-Servers).
+including models you host yourself. Open the **Connections** tab of Settings
+at any time with `/connect` (or `/connections`). To connect external tool
+servers instead, see [MCP servers](08_MCP-Servers).
 
 ![Connections modal](images/connections.png)
 
@@ -41,8 +41,9 @@ Existing connections appear at the top with a status (`✓` ready, `✗` failed,
 `⟳` fetching), the masked key, and the model count. Press `DEL` on a row to
 remove it, then confirm with `y`. The last connection cannot be removed.
 
-Keyboard: `↑↓` navigate, `Enter` or `DEL` remove, `Esc` close, `Ctrl+R`
-refresh model lists.
+Keyboard: `↑↓` navigate, `Enter` activate or save, `DEL` remove (`y`
+confirms), `Tab` switch Settings tabs, `Esc` close. To re-fetch model lists
+across connections, press `Ctrl+R` inside `/model`.
 
 ### Local Models and Custom Endpoints
 
@@ -91,10 +92,11 @@ of sending it unsigned. Set `AWS_REGION` to pick the region; it defaults to
 
 ## Exceptions
 
-Four providers run in your own cloud tenancy. They take an API key like any
-other provider, but Imza builds their endpoint from an environment variable
-instead of a fixed address. Export the variable in the shell that starts
-Imza, then add the provider in `/connect` as usual.
+A few providers run in your own cloud tenancy, where the endpoint URL depends
+on an environment variable from the provider catalog rather than a fixed
+address (for example, Databricks connects through Unity Gateway at
+`/ai-gateway/mlflow/v1` on your `DATABRICKS_HOST`). Export the variable in the
+shell that starts Imza, then add the provider in `/connect` as usual.
 
 | Provider | Export |
 | -------- | ------ |
@@ -173,7 +175,8 @@ change your mind later, open `/connect` and add the providers by hand.
 connections. Filter by model name, model id, or provider. Each row shows the
 provider, model id, and context window where known. Long lists scroll to
 follow the cursor. Your current model is tagged `· current` at the top. Press
-Enter to switch. Embedding, speech, and image-generation models are hidden.
+`Enter` to switch, or `Ctrl+R` to refresh model lists from your providers.
+Embedding, speech, and image-generation models are hidden.
 
 ## Reasoning Effort
 

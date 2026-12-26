@@ -30,7 +30,7 @@ wins.
 
 ### Activating a Skill
 
-Two paths, same behavior:
+A skill can be activated in either of two ways:
 
 - **You mention it**: type `$name` in the prompt (autocomplete on `$`;
   see [the workflow page](03_Workflow#prompt-syntax-and-autocomplete)).
@@ -81,14 +81,14 @@ The description is capped at 2000 characters.
 
 ### Installing Skills
 
-The second tab of `/skills`, **Search**, browses the
-[skills.sh](https://skills.sh) catalogue. Press `Tab` to switch to it;
-results appear as you type, each showing where it comes from
-and how many people have installed it. Skills you already have are marked
-`✓ installed`. `Enter` installs the selected skill into
-`<config-dir>/agents/skills/<slug>/`, the location shared with other
-agents, and `DEL` removes it. Newly installed skills show up right away in
-the Manage tab and in `$` autocomplete, with no restart needed.
+`/skills` opens the **Skills** tab of Settings, with an inline search box at
+the top for the [skills.sh](https://skills.sh) catalogue. Start typing to run a
+live search; matching results replace the list, each showing where it comes
+from and how many people have installed it. Skills you already have are marked
+`✓ installed`. Press `Enter` to install the selected skill into
+`<config-dir>/agents/skills/<slug>/` (shared with other agents) or `DEL` to
+remove it. Clearing the search box returns to your installed skills, and newly
+installed skills appear in `$` autocomplete right away without restarting.
 
 By default, searches and installs go to [skills.sh](https://skills.sh).
 Set `IMZA_SKILLS_URL` to point Imza at your own mirror instead, as long as
@@ -116,10 +116,11 @@ directory rescans instructions, skills, and repository state.
 
 ### Additional Instruction Files
 
-Your configuration can name extra files to load after the project
-instruction file. Use it for conventions that live outside the repository,
-such as a shared house style or guidelines you do not want to commit. Open
-the configuration with `imza --config` and add an `instructions` list:
+You can load extra instruction files after the project instruction file, for
+example a shared house style or guidelines you do not want to commit. Add or
+remove paths directly under **Instruction files** in `/settings`
+(**Preferences** tab), or edit `instructions` in `config.json` with
+`imza --config`:
 
 ```json
 {

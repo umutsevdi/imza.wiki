@@ -5,77 +5,57 @@ For day-to-day usage, start with the [user guide](Home).
 
 ## Workflow and Review
 
-- Plan, Build, and Review modes
-- Interactive diffs
-- Generated and manual review comments
-- Review → Plan handoff
-- Handoff report: a written account of what was planned and how it turned out
+- [Plan, Build, and Review modes](03_Workflow)
+- [Plan document](03_Workflow#the-plan-document) with block annotations and revision history
+- Interactive diffs, generated and manual review comments, and Review → Plan handoff
+- [Handoff report](03_Workflow#handoff-report): a written account of what was planned and how it turned out
 - Viewer export: save any open document under `.imza/` and open it in your editor (see [Reading the conversation](03_Workflow#reading-the-reply))
-- `/undo`: revert the last file change, one step per press
-- Staging and committing from the side panel, with or without a push (see
-  [Staging and Committing](03_Workflow#staging-and-committing))
+- [`/undo`](03_Workflow#undoing-a-change): revert the last file change, one step per press
+- [Staging and committing](03_Workflow#staging-and-committing) from the side panel, with or without a push
 - Structured questions and task tracking
 - Prompt queueing and generation interruption
-- Sidechat
+- [Sidechat](03_Workflow#the-sidechat) for side questions without polluting main context
 
 ## Agent Execution
 
-- File reading, editing, and shell execution
-- Composable tool execution behind a single permission gate
-- Concurrent subagents
-- Persistent subagent transcripts
-- Configurable subagents
+- File reading, editing, and shell execution in a sandboxed Lua runtime behind a single permission gate
+- [Concurrent subagents](07_Subagents) with configurable per-role models, delegation limit, and live transcripts
 - Web search and page fetching
-- Skills and project instructions
-- Bundled `imza-docs` skill: the agent answers questions about Imza itself
-- `@file` file attachments
-- `$skill` skill mentions
-- Image and multimodal prompt attachments (see [`@file` attachments](03_Workflow#prompt-syntax-and-autocomplete))
+- [Skills and project instructions](06_Skills-and-Instructions), plus the bundled `imza-docs` skill
+- `@file` attachments (including images and PDFs) and `$skill` mentions
 - `imza.fs.copy` / `imza.fs.move` file transfers through the permission gate
 
 ## MCP Servers
 
-- Remote MCP servers (HTTP) via the `/mcp` dialog
-- Local MCP servers (stdio) that run as child processes
-- Curated catalog of popular services, plus custom endpoints
-- Browser sign-in (OAuth) for services like Cloudflare, Linear, and Slack,
-  with background token renewal
-- Live tool updates and automatic reconnection
-- Per-server timeouts and `${VAR}` environment references
-- Connected servers surfaced in the side panel and to the agent
+- Remote HTTP and local stdio [MCP servers](08_MCP-Servers) via Settings → MCP (`/mcp`)
+- Curated catalog of popular services, custom endpoints, and per-server `Autoload` toggle
+- Browser sign-in (OAuth) with background token renewal
+- Live tool updates, automatic reconnection, per-server timeouts, and `${VAR}` environment references
 
 ## Permissions and Control
 
-- Tool approval flows
-- Scoped filesystem and skill permissions
-- Shell-aware program and subcommand grants
-- `/permissions`: manage the persistent grant list in a dialog
-- `/auto`: turn approval prompts on or off mid-session
+- [Tool approval modals](04_Permissions) (including `stdin` display for shell commands)
+- Scoped filesystem, shell, and skill permissions
+- Persistent grants in Settings → Permissions (`/permissions`)
+- `/auto` to toggle approval prompts mid-session
 
 ## Models and Context
 
-- OpenAI-compatible APIs
-- Anthropic Messages API
-- Local OpenAI-compatible servers
-- Streaming Markdown and reasoning
-- Automatic context compaction
-- Repository, context, token, and cost usage information
-- `/usage`: spending dashboard with per-model and per-day token and cost
-  charts for this session and all saved sessions
+- [OpenAI-compatible APIs, Anthropic Messages API, OpenAI subscriptions, and local servers](02_Connecting-a-Model)
+- First-launch [migration wizard](02_Connecting-a-Model#migrating-from-opencode-or-codex) for OpenCode and Codex
+- Streaming Markdown and reasoning with automatic context compaction
+- [`/usage`](05_Sessions#analytics) spending dashboard with per-model and per-day charts
 
 ## Sessions and Interface
 
-- Persistent local sessions
-- Syntax highlighting
-- Headless mode
-- Automatic transcript saving for one-shot runs (`--ask` / `--exec`) and
-  `--output-json`: a machine-readable result record for scripts and CI
-- Agent Client Protocol (`--acp`): drive imza from editors and desktop
-  assistants over stdio, with live progress and client-answered approvals
-- Notification overlay for background activity and errors
-- Terminal notifications (OSC 9 / bell)
+- Unified `/settings` modal with six tabs (Preferences, Permissions, Connections, MCP, Skills, Subagents)
+- Configurable [side panel](03_Workflow#side-panel) (`Always on`, `Adaptive`, `Off`) with `Ctrl+B` mid-session toggle
+- [Persistent local sessions](05_Sessions) with automatic retention cleanup (always keeping the newest 30)
+- Tree-sitter syntax highlighting
+- [Headless mode](09_Headless-Mode) (`--ask` / `--exec`), saved unattended transcripts, and `--output-json`
+- [Agent Client Protocol (`--acp`)](10_ACP-and-Editor-Integrations) for Zed, JetBrains, Neovim, and other editors
+- Notification overlay and terminal notifications (OSC 9 / bell)
 
 ## What's Next
 
-The next planned piece of work is an extension system. The list above is the
-current inventory; this section names only what is actively planned.
+The next planned piece of work is an extension system.

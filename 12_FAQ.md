@@ -48,6 +48,7 @@ opens it in a viewer. See
 
 ### The Agent Changed a File It Should Not Have
 
+Run `/undo` to revert the last file change the agent made, one file per press.
 A modified file gets its old content back and a created file is deleted. Shell
 commands the turn ran are not reverted. `/undo` refuses if you edited the file
 yourself after the agent.
@@ -163,8 +164,9 @@ one (you need at least one connection, use `/connect`).
 ### Imza Found an Update, How Do I Install It?
 
 Run `imza --update`. Checks happen at most once a day and never install
-on their own; see [Update Checks](11_Configuration#update-checks) to change
-how often they run. See [Installation](01_Installation).
+on their own; change the frequency under **Settings → Preferences** (`/settings`)
+or see [Update Checks](11_Configuration#update-checks). See
+[Installation](01_Installation).
 
 ### How Do I Report a Bug or Suggest a Feature?
 

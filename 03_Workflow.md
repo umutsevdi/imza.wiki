@@ -11,7 +11,8 @@ not just how it talks.
 
 `Tab` cycles the modes. `Ctrl+E` swaps the panes of the current tab: on
 Plan it moves focus between the chat and the plan document, and on Build and
-Review it shows and hides the [Sidechat](#the-sidechat). `Ctrl+C` exits.
+Review it shows and hides the [Sidechat](#the-sidechat). `Ctrl+B` toggles the
+side panel for the current session. `Ctrl+C` exits.
 
 ## Plan
 
@@ -269,7 +270,7 @@ binary is refused.
 ### Approvals and Questions
 
 When the agent needs permission, an approval modal shows exactly what will
-run.
+run, including any `stdin` passed to a shell command.
 
 ![Tool approval](images/approval.png)
 
@@ -365,15 +366,25 @@ The side panel collects:
 
 | Widget | Shows |
 | ------ | ----- |
-| **Todos** | The agent's task list |
 | **Documents** | Plan revisions, build logs, and handoff reports in order; click one to open it in a viewer |
+| **Subagents** | Running and finished delegated agents; click one to inspect its transcript |
+| **Review comments** | Comments anchored in the review diff (shown in Review) |
+| **Tasks** | The agent's todo list |
 | **Changed files** | Staged and unstaged files with a checkbox each, plus Stage All, Commit and Push buttons; clicking a path opens it in Review |
-| **Review comments** | Comments anchored in the review diff |
-| **Context** | Instruction file, attachments, loaded skills |
-| **Permissions** | Active session grants |
-| **Update** | A notice when a newer release is available |
+| **Runtime** | Expandable rows for instruction files & attachments, loaded skills, connected MCP servers, and active session permissions |
 
-The narrow layout trims it to todos and review comments.
+The narrow layout trims the panel to documents, subagents, review comments, and
+tasks.
+
+Press `Ctrl+B` at any time to toggle the side panel for the current session.
+Its default visibility is controlled by **Sidebar** in `/settings`
+(**Preferences** tab) or `preferences.sidebar` in `config.json`:
+
+- **Adaptive** *(default)*: shown when it has content, and automatically hidden
+  while the Plan document or Sidechat is open on terminals narrower than 130
+  columns.
+- **Always on**: pinned visible on wide terminals even when empty.
+- **Off**: hidden across layouts unless toggled on with `Ctrl+B`.
 
 ### Staging and Committing
 

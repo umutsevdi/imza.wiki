@@ -9,7 +9,7 @@ sessions. The connection uses the [Agent Client Protocol](https://agentclientpro
 
 ## Before You Start
 
-Two things, both done once:
+Before adding Imza to an editor, make sure two things are in place:
 
 1. **Imza must be on your `PATH`**, or you must know its full path. Run
    `which imza` in a terminal. If that prints nothing, use the absolute path

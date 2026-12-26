@@ -1,17 +1,22 @@
 # Configuration
-imza's configuration lives in `config.json`. It is maintained internally by 
-imza's TUI, but it can also be configured manually. The file can be opened 
-directly with the `imza --config command`. The file is located at:
+
+Imza's configuration lives in `config.json`. Almost every option can be changed
+from the unified Settings modal (`/settings`, with tabs for Preferences,
+Permissions, Connections, MCP, Skills, and Subagents), or edited directly with
+the `imza --config` command.
+
+The configuration file references the <https://imza.run/config.schema.json>
+schema. If the JSON file is invalid, Imza exits immediately with an error code.
+Default configuration values are omitted automatically.
+
+## The Data Directory
+
+`config.json` and Imza's runtime data (sessions, input history, update state,
+prompt overrides) live in the platform data directory:
 
 - Linux: `$XDG_DATA_HOME/imza/config.json`, or `$HOME/.local/share/imza/config.json` when unset
 - macOS: `$HOME/Library/Application Support/imza/config.json`
 - Windows: `%APPDATA%\imza\config.json`
-
-Alongside the configuration file, imza stores various data required for it to run.
-
-The configuration file references the <https://imza.run/config.schema.json> 
-schema. If the JSON file is invalid, imza will immediately exit with an error 
-code. Default configuration values are omitted automatically.
 
 ## Capabilities
 
@@ -20,10 +25,11 @@ code. Default configuration values are omitted automatically.
 ```
 
 Run-level switches read once at startup. `web: false` disables the agent's
-web access for the run; `subagents` caps how many concurrent tasks one
-subagent call may delegate, with `0` disabling delegation entirely (review
-passes and session titles are unaffected). The `--web` and `--max-subagents`
-command-line flags override these values for that process.
+web access for the run (also configurable under **Settings → Preferences**);
+`subagents` caps how many concurrent tasks one subagent call may delegate, with
+`0` disabling delegation entirely (also configurable under **Settings →
+Subagents**; review passes and session titles are unaffected). The `--web` and
+`--max-subagents` command-line flags override these values for that process.
 
 ## Credentials
 
@@ -31,9 +37,9 @@ API keys and subscription tokens are not stored in `config.json`. They live in
 your operating system's keychain: Secret Service on Linux, Keychain on macOS,
 Credential Manager on Windows by default.
 
-On a machine with no keychain, imza keeps secrets inside configuration file
-in plain-text. On each run imza sends a security warning.
-This security warning can be disabled by adding the following line in the configuration:
+On a machine with no keychain, Imza keeps secrets inside the configuration file
+in plain-text and shows a security warning on each run. To choose plaintext
+deliberately and silence the warning, set:
 ```json
 { "preferences": { "credentials": "plaintext" } }
 ```
@@ -47,7 +53,8 @@ This security warning can be disabled by adding the following line in the config
 Installed builds look for a newer release in the background and show a
 notice when one is available. `daily` (the default) checks at most once a
 day, `weekly` at most once a week, and `off` disables both the check and
-the notice. `imza --update` always checks, regardless of this setting.
+the notice. Also configurable under **Settings → Preferences**. `imza --update`
+always checks, regardless of this setting.
 
 ## Session Retention
 
@@ -57,8 +64,23 @@ the notice. `imza --update` always checks, regardless of this setting.
 
 How long saved sessions and one-shot transcripts are kept: `weekly` (7
 days), `monthly` (30, the default), or `never`. Cleaned up in the
-background at startup; see [Sessions](05_Sessions#storage) for what is
+background at startup, while always keeping at least the newest 30 regular
+sessions regardless of age. Also configurable under **Settings → Preferences**
+(**Keep sessions**); see [Sessions](05_Sessions#storage) for what else is
 never deleted.
+
+## Sidebar
+
+```json
+{ "preferences": { "sidebar": "adaptive" } }
+```
+
+Controls the visibility of the left side panel: `adaptive` (the default) shows
+it when it has content and hides it while the Plan document or Sidechat is open
+on terminals narrower than 130 columns; `always_on` keeps it visible on wide
+terminals even when empty; `off` hides it. Also configurable under
+**Settings → Preferences** (applies immediately). Press `Ctrl+B` to toggle the
+panel mid-session without changing the saved setting.
 
 ## Models and Reasoning Effort
 
@@ -209,7 +231,8 @@ config can name files that only exist on some machines. An empty entry is a
 configuration error.
 
 These files are added to the prompt; they do not replace the project
-instruction file.
+instruction file. You can also add or remove them under **Settings →
+Preferences** (**Instruction files**).
 
 See [Skills and instructions](06_Skills-and-Instructions#additional-instruction-files).
 
@@ -217,7 +240,7 @@ See [Skills and instructions](06_Skills-and-Instructions#additional-instruction-
 
 Imza's built-in prompts can be replaced with your own Markdown files in a
 `prompts` directory inside the data directory (see
-[Where the file is](#where-the-file-is)). Each file overrides one prompt
+[The data directory](#the-data-directory)). Each file overrides one prompt
 fragment. The fragments are the main system prompt, the subagent prompts,
 title generation, history compaction, AI review, the handoff document, the
 Review to Plan handoff, and the revise-plan prompt.

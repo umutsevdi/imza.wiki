@@ -24,15 +24,22 @@ approval prompts.
 | **[13. Features & roadmap](13_Features-and-Roadmap)** | The complete feature inventory and planned work. |
 | **[14. Why Imza](14_Why-Imza)** | Why the project exists and the direction it takes. |
 
-## Keys, Commands, and Flags
+## Keys, Commands, and Settings
 
-The wiki documents the key that starts a feature on the page that describes
-the feature. A page that names a feature without saying how to reach it is
-not usable.
+The footer of the active pane always lists the keys available there. Press `/`
+for the full slash command list, and run `imza --help` for command-line flags.
 
-It does not reproduce the full key map, because those change between
-releases. The footer of the pane you are in is the authority for that pane.
-Press `/` for the command list, and run `imza --help` for the flags.
+| Input | Action |
+| --- | --- |
+| `Tab` / `Shift+Tab` | Switch between Plan, Build, and Review (or cycle tabs inside Settings) |
+| `Ctrl+E` | Swap focus with the Plan document (in Plan) or toggle Sidechat (in Build / Review) |
+| `Ctrl+B` | Toggle the side panel for the current session |
+| `Esc` | Close autocomplete or modal, cancel queued prompt, or interrupt a turn |
+| `/settings` | Open the unified Settings modal (Preferences, Permissions, Connections, MCP, Skills, Subagents) |
+| `/model`, `/usage`, `/sessions` | Switch models, inspect spending, or load saved sessions |
+
+Individual commands like `/connect`, `/permissions`, `/mcp`, `/skills`, and
+`/subagents` jump directly to their tab inside Settings.
 
 ## Configuration File Locations
 

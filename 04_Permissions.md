@@ -8,11 +8,12 @@ operating-system sandbox: it does not make arbitrary shell behavior safe
 or isolate processes from the rest of your machine. Treat approvals the
 way you would treat running a command yourself.
 
-Three separate decisions:
+Every request passes through three layers:
 
 1. **Runtime flags** decide whether a tool exists at all this run
-   (`--web false`, `--shell false`, attended vs. headless). The config
-   `capabilities` section sets defaults (`web`, `subagents`); a
+   (`--web false`, `--shell false`, attended vs. headless). Defaults live under
+   `capabilities` in `config.json` and can also be set in `/settings`
+   (**Preferences** for web access, **Subagents** for the delegation limit); a
    command-line flag wins for that process.
 2. **Session mode** applies Plan/Build restrictions.
 3. **Permission policy** accepts, asks about, or rejects the specific
@@ -102,16 +103,17 @@ immediately before execution.
 ### Persistent Grants
 
 Grants you approve during a session are forgotten when it ends. `/permissions`
-manages the persistent `allow` list. It shows the granted directories and
-commands, adds a directory by path or a command by its command line, and
-removes entries. An addition is saved to the config and takes effect
-immediately; a removal is saved and takes effect on the next start. The
-dialog applies the same rules as `--allow-cmd`; only inspectable, reusable
-commands become grants, and deletion programs are refused outright.
+opens the **Permissions** tab of Settings to manage the persistent `allow`
+list. It shows the granted directories and commands stacked in one view, adds a
+directory by path or a command by its command line, and removes entries. An
+addition is saved to the config and takes effect immediately; a removal is
+saved and takes effect on the next start. The dialog applies the same rules as
+`--allow-cmd`; only inspectable, reusable commands become grants, and deletion
+programs are refused outright.
 
-Navigate with `↑↓`, `Enter` adds the entry in the form, `DEL` removes the
-selected row after a confirmation, `Tab` switches between directories and
-commands, and `Esc` closes.
+Navigate both sections with `↑↓`, press `Enter` to add the entry in the form,
+`DEL` to remove the selected row after confirmation, `Tab` / `Shift+Tab` to
+switch Settings tabs, and `Esc` to close.
 
 ![Permission modal](images/permissions.png)
 

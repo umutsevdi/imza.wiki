@@ -1,7 +1,8 @@
 # MCP Servers
 
 Imza supports many MCP servers directly: GitHub, Linear, Slack, Notion,
-Stripe, Figma, and dozens more. Manage servers with `/mcp` at any time.
+Stripe, Figma, and dozens more. Manage servers at any time from the **MCP**
+tab of Settings (`/mcp`).
 
 ![MCP servers modal](images/mcp-modal.png)
 
@@ -23,8 +24,10 @@ In the **Add Server** section:
    only. The command runs directly (no shell); args are space-separated,
    env is `KEY=VALUE` pairs, and the working directory is optional.
 6. **Timeout**: custom HTTP servers only, optional, in seconds.
-7. **Label**: optional, tells servers apart.
-8. **Add**: saves the server and connects it.
+7. **Startup**: check **autoload** to connect the server automatically at
+   startup.
+8. **Label**: optional, tells servers apart.
+9. **Add**: saves the server and connects it.
 
 Catalog addresses resolve automatically, so they keep working across
 app updates. Custom servers accept `${NAME}` or `${NAME:-fallback}`
@@ -50,13 +53,14 @@ Saved servers are listed at the top:
 | `○` | Offline |
 | `Disabled` | Inactive; hidden from the agent |
 
-Buttons on the selected row: **Connect**/**Disconnect**,
-**Disable**/**Enable**, **Remove**. A failed connection retries on its own
-a few times before giving up; **Connect** retries sooner.
+Controls on the selected row: **Connect**/**Disconnect**,
+**Disable**/**Enable**, an **Autoload** checkbox, and **Remove**. A failed
+connection retries on its own a few times before giving up; **Connect** retries
+sooner.
 
 Keyboard: `↑↓` move between rows and the add form · `Enter` press the
-focused button · `DEL` remove the selected server (`y` confirms) ·
-`Esc` close.
+focused button or toggle Autoload · `DEL` remove the selected server (`y`
+confirms) · `Tab` switch Settings tabs · `Esc` close.
 
 ## Sign-In Servers
 
@@ -113,8 +117,8 @@ effect immediately.
 
 Servers are stored under `mcp_servers` in your configuration file, one entry
 per id, keyed by the transport and address you chose. Editing the file is how
-you inspect the stored token, set `autoload` for a server you always want
-connected, raise `timeout_secs` for a slow one, or add `headers`. The `/mcp`
-form offers the timeout field only for custom HTTP servers.
+you inspect the stored token, raise `timeout_secs` for a catalog server, or add
+custom `headers`. The `/mcp` form handles `autoload` for every server and
+offers the timeout field for custom HTTP servers.
 
 See [Configuration](11_Configuration#mcp-servers) for every key and its default.

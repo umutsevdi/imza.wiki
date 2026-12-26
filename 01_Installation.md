@@ -64,8 +64,9 @@ imza
 imza ~/Source/my-project
 ```
 
-On first launch there is no provider configured, so the **Connections**
-modal opens automatically. If OpenCode or Codex is installed, the
+On first launch there is no provider configured, so the **Settings** modal
+opens automatically on the **Connections** tab. If OpenCode or Codex is
+installed, the
 [migration wizard](02_Connecting-a-Model#migrating-from-opencode-or-codex)
 opens first.
 
@@ -79,10 +80,11 @@ automatically when you exit.
 ## Updates
 
 Installed builds check for a newer compatible release in the background at
-most once a day. When one is found, a notice appears in the side panel and
-at startup. Checks never install anything on their own; the frequency is
-configurable, see [Update Checks](11_Configuration#update-checks). To
-download and install the update:
+most once a day. When one is found, a notice appears in the notification
+overlay. Checks never install anything on their own; you can change the
+frequency in `/settings` (**Preferences** tab) or in `config.json` (see
+[Update Checks](11_Configuration#update-checks)). To download and install the
+update:
 
 ```sh
 imza --update
